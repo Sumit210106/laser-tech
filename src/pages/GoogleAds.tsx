@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+// import {  useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
@@ -11,10 +11,11 @@ import {
   Globe2,
   Wrench,
 } from "lucide-react";
-import { motion, useInView, animate } from 'framer-motion';
+import { motion, useInView, animate, AnimatePresence } from 'framer-motion';
 import "../index.css"; 
-import Clients from "../components/Clients";
 import Testimonials from "../components/Testimonial";  
+import ClientGoogle from "../components/ClientLogoGoogleAds";
+import FormGoogleAds from "../components/FormGoogleAds";
 
 const METRICS = [
   { id: 1, label: "Machine Installations", value: "6500+", icon: Settings },
@@ -213,12 +214,16 @@ const SectionHeader = ({
 );
 
 export default function GoogleAds() {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
+  const [isFormOpen, setIsFormOpen] = useState(false);
 
   // Redirect to contact page
-  const handleContactRedirect = () => {
-    navigate("/contact");
-  };
+  // const handleContactRedirect = () => {
+  //   navigate("/contact");
+  // };
+
+  const handleOpenForm = () => setIsFormOpen(true);
+  const handleCloseForm = () => setIsFormOpen(false);
 
   // Smooth scroll to top on mount
   useEffect(() => {
@@ -251,14 +256,14 @@ export default function GoogleAds() {
             </p>
             <div className="flex flex-col sm:flex-row gap-5">
               <button
-                onClick={handleContactRedirect}
+                onClick={handleOpenForm}
                 className="bg-red-600 hover:bg-red-700 text-white px-10 py-5 font-semibold text-lg transition-all flex items-center justify-center gap-3 group shadow-lg shadow-red-900/20"
               >
                 Request a Demo
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </button>
               <button
-                onClick={handleContactRedirect}
+                onClick={handleOpenForm}
                 className="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-10 py-5 font-semibold text-lg transition-all flex items-center justify-center gap-3 backdrop-blur-sm"
               >
                 Get a Quote
@@ -320,7 +325,7 @@ export default function GoogleAds() {
       </Section>
       
       {/* Client Logos */}
-      <Clients />
+      <ClientGoogle />
 
       {/* 3. PRODUCT USPs */}
       <Section>
@@ -515,7 +520,7 @@ export default function GoogleAds() {
             
             {/* CTA Button */}
             <motion.button 
-              onClick={handleContactRedirect}
+              onClick={handleOpenForm}
               className="text-sm font-medium text-gray-900 bg-transparent flex hover:bg-white hover:text-red-800 items-center gap-2 border-b border-red-800 pb-1 hover:border-white transition-colors duration-300"
               transition={{ duration: 0.3 }}
             >
@@ -695,8 +700,8 @@ export default function GoogleAds() {
       viewport={{ once: true }}
     >
       <motion.button
-        onClick={handleContactRedirect}
-        className="bg-white text-red-800 hover:text-red-800 px-10 py-4 lg:px-12 lg:py-5 text-lg lg:text-xl font-medium border border-white shadow-lg hover:shadow-xl transition-all duration-300"
+        onClick={handleOpenForm}
+        className="bg-white text-red-800 hover:bg-gray-300 hover:text-red-800 px-10 py-4 lg:px-12 lg:py-5 text-lg lg:text-xl font-medium border border-white shadow-lg hover:shadow-xl transition-all duration-300"
         whileTap={{ scale: 0.98 }}
       >
         Contact Us for a Demo or Quote
@@ -706,6 +711,15 @@ export default function GoogleAds() {
 </Section>
 
 
+      <AnimatePresence>
+        {isFormOpen && (
+          <FormGoogleAds
+            onClose={handleCloseForm}
+            title="Get a Quote"
+            subtitle="Tell us about your requirements and we'll get back to you with a custom quote."
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
