@@ -27,6 +27,7 @@ const OutOfWarranty = lazy(() => import("./pages/OutOfWarranty"));
 const TechnicalTraining = lazy(() => import("./pages/TechnicalTraining"));
 const CustomerStories = lazy(() => import("./pages/CustomerStories"));
 const CustomerStoriesTemplate = lazy(() => import("./pages/CustomerStoriesTemplate"));
+const GoogleAds = lazy(() => import("./pages/GoogleAds"));
 
 function App() {
   return (
@@ -57,6 +58,7 @@ function App() {
           <Route path="/services/technical-training" element={<TechnicalTraining />} />
           <Route path="/customer-stories" element={<CustomerStories />} />
           <Route path="/customer-stories/:slug" element={<CustomerStoriesTemplate />} />
+          <Route path="/google-ads" element={<GoogleAds />} />
         </Routes>
       </Suspense>
       <Chatbot />
