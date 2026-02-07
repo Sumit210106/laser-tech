@@ -134,7 +134,7 @@ const Clients: React.FC = () => {
         </motion.div>
 
         {/* Top Marquee - Left to Right */}
-        <div className="relative mb-8 lg:mb-12 bg-transparent">
+        {/* <div className="relative mb-8 lg:mb-12 bg-transparent">
           <div className="flex overflow-hidden bg-transparent [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
             <div 
               ref={row1Ref} 
@@ -164,7 +164,7 @@ const Clients: React.FC = () => {
               ))}
             </div>
           </div>
-        </div>
+        </div> */}
 
         {/* Bottom Marquee - Right to Left */}
         <div className="relative bg-transparent">
