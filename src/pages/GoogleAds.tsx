@@ -15,6 +15,8 @@ import "../index.css";
 import Testimonials from "../components/TestimonialGoogleAds";
 import ClientGoogle from "../components/ClientLogoGoogleAds";
 import FormGoogleAds from "../components/FormGoogleAds";
+import ProductsGoogle from "../components/ProductsGoogle";
+
 
 const METRICS = [
   { id: 1, label: "Machine Installations", value: "6500+", icon: Settings },
@@ -463,7 +465,7 @@ export default function GoogleAds() {
       </section>
 
       {/* 5. MACHINE PORTFOLIO */}
-      <Section bg="bg-white">
+       <Section bg="bg-white">
         <div className="container mx-auto px-6 bg-white">
           <SectionHeader
             title="Our Laser Cutting Machine Range"
@@ -551,6 +553,9 @@ export default function GoogleAds() {
         </div>
       </Section>
 
+      <ProductsGoogle onRequestQuote={handleOpenForm}/>
+
+            
       {/* 6. WHY CHOOSE US */}
       <Section bg="bg-gray-50">
         <div className="container mx-auto px-6 flex flex-col lg:flex-row items-center gap-20">
