@@ -31,23 +31,23 @@ const BENEFITS = [
   "Installation & Ongoing Support",
 ];
 
-const MACHINE_CATEGORIES = [
-  {
-    subtitle: "SHEET METAL",
-    title: "2D Laser Cutting",
-    desc: "High-precision cutting for flat sheet metal with superior edge quality and minimal material waste.",
-  },
-  {
-    subtitle: "TUBE & PIPE",
-    title: "3D Tube Cutting",
-    desc: "Advanced tube and pipe processing with complex angle cuts and precise measurements.",
-  },
-  {
-    subtitle: "HYBRID SYSTEMS",
-    title: "Combined Solutions",
-    desc: "Integrated systems for both sheet and tube processing in a single automated workflow.",
-  },
-];
+// const MACHINE_CATEGORIES = [
+//   {
+//     subtitle: "SHEET METAL",
+//     title: "2D Laser Cutting",
+//     desc: "High-precision cutting for flat sheet metal with superior edge quality and minimal material waste.",
+//   },
+//   {
+//     subtitle: "TUBE & PIPE",
+//     title: "3D Tube Cutting",
+//     desc: "Advanced tube and pipe processing with complex angle cuts and precise measurements.",
+//   },
+//   {
+//     subtitle: "HYBRID SYSTEMS",
+//     title: "Combined Solutions",
+//     desc: "Integrated systems for both sheet and tube processing in a single automated workflow.",
+//   },
+// ];
 
 const workflowSteps = [
   
@@ -58,10 +58,10 @@ const workflowSteps = [
     description: "Smart automated bending for accurate forming.",
     bgImage:
       "https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/products/sheet_cutting/Downstroke%20CNC%20Press%20Brake/Downstroke%20CNC%20Press...%201.jpg",
-    gradientFrom: "from-red-800/30",
-    numberColor: "text-red-400/70",
-    numberHoverColor: "rgb(248, 113, 113)",
-    lineGradient: "from-red-400 via-red-500 to-transparent",
+    gradientFrom: "from-[#f31524]/30",
+    numberColor: "text-[#f31524]/70",
+    numberHoverColor: "#f31524",
+    lineGradient: "from-[#f31524]/70 via-[#f31524] to-transparent",
   },
   {
     id: 2,
@@ -70,10 +70,10 @@ const workflowSteps = [
     description: "High-precision sheet & tube cutting for primary fabrication.",
     bgImage:
       "https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/products/sheet_cutting/gh%20series/GH%20Series%201.jpg",
-    gradientFrom: "from-red-800/30",
-    numberColor: "text-red-400/70",
-    numberHoverColor: "rgb(248, 113, 113)",
-    lineGradient: "from-red-400 via-red-500 to-transparent",
+    gradientFrom: "from-[#f31524]/30",
+    numberColor: "text-[#f31524]/70",
+    numberHoverColor: "#f31524",
+    lineGradient: "from-[#f31524]/70 via-[#f31524] to-transparent",
   },
   {
     id: 3,
@@ -82,10 +82,10 @@ const workflowSteps = [
     description: "Seamless joining with handheld & robotic laser welding.",
     bgImage:
       "https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/products/sheet_cutting/air-cooled/Air-cooled%201.jpg",
-    gradientFrom: "from-red-800/30",
-    numberColor: "text-red-400/70",
-    numberHoverColor: "rgb(248, 113, 113)",
-    lineGradient: "from-red-400 via-red-500 to-transparent",
+    gradientFrom: "from-[#f31524]/30",
+    numberColor: "text-[#f31524]/70",
+    numberHoverColor: "#f31524",
+    lineGradient: "from-[#f31524]/70 via-[#f31524] to-transparent",
   },
 ];
 
@@ -227,14 +227,14 @@ export default function GoogleAds() {
             alt="Laser Machine Factory"
             className="w-full h-full object-cover opacity-50"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-black/50 to-transparent" />
         </div>
 
         <div className="container mx-auto px-6 relative z-10 pt-24 pb-12">
           <div className="max-w-4xl">
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-primary font-light leading-[1.1] mb-8 tracking-tight">
               Precision Sheet Laser <br />
-              <span className="text-red-500 font-medium">Cutting Machines</span>
+              <span className="text-[#f31524] font-medium">Cutting Machines</span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 mb-12 leading-relaxed font-light max-w-2xl">
               High-accuracy, high-productivity laser solutions engineered for
@@ -243,7 +243,7 @@ export default function GoogleAds() {
             <div className="flex flex-col sm:flex-row gap-5">
               <button
                 onClick={handleOpenForm}
-                className="bg-red-600 hover:bg-red-700 text-white px-10 py-5 font-semibold text-lg transition-all flex items-center justify-center gap-3 group shadow-lg shadow-red-900/20"
+                className="bg-whiteBgButtonBg  hover:bg-whiteBgButtonBg text-white px-10 py-5 font-semibold text-lg transition-all flex items-center justify-center gap-3 group shadow-lg shadow-[#f31524]/20"
               >
                 Request a Demo
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -268,8 +268,8 @@ export default function GoogleAds() {
               key={m.id}
               className="p-8 md:p-10 text-center bg-white group hover:bg-gray-50 transition-colors"
             >
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-50 mb-6 group-hover:scale-110 transition-transform duration-300">
-                <m.icon className="w-8 h-8 text-red-600" />
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#f31524]/10 mb-6 group-hover:scale-110 transition-transform duration-300">
+                <m.icon className="w-8 h-8 text-[#f31524]" />
               </div>
               <h3 className="text-3xl md:text-4xl font-medium text-gray-900 mb-2 font-primary tracking-tight">
                 <Counter value={m.value} />
@@ -339,10 +339,10 @@ export default function GoogleAds() {
             {USPS.map((item, idx) => (
               <div
                 key={idx}
-                className="p-8 bg-white border border-gray-300 hover:border-red-500/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group "
+                className="p-8 bg-white border border-gray-300 hover:border-[#f31524]/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group "
               >
-                <div className="w-14 h-14 bg-gray-50 flex items-center justify-center shadow-sm mb-6 group-hover:bg-red-600 transition-colors">
-                  <item.icon className="w-7 h-7 text-red-600 group-hover:text-white transition-colors" />
+                <div className="w-14 h-14 bg-gray-50 flex items-center justify-center shadow-sm mb-6 group-hover:bg-[#f31524] transition-colors">
+                  <item.icon className="w-7 h-7 text-[#f31524] group-hover:text-white transition-colors" />
                 </div>
                 <h3 className="text-xl font-bold mb-3 text-gray-900 font-primary">
                   {item.title}
@@ -437,9 +437,9 @@ export default function GoogleAds() {
                 x2="100%"
                 y2="0%"
               >
-                <stop offset="0%" stopColor="#991b1b" stopOpacity="0.6" />
-                <stop offset="50%" stopColor="#dc2626" stopOpacity="0.6" />
-                <stop offset="100%" stopColor="#991b1b" stopOpacity="0.6" />
+                <stop offset="0%" stopColor="#f31524" stopOpacity="0.6" />
+                <stop offset="50%" stopColor="#f31524" stopOpacity="0.8" />
+                <stop offset="100%" stopColor="#f31524" stopOpacity="0.6" />
               </linearGradient>
             </defs>
             <motion.line
@@ -474,7 +474,7 @@ export default function GoogleAds() {
           <div className="lg:w-1/2">
             <h2 className="text-4xl md:text-5xl font-primary font-medium mb-8 text-gray-900 leading-tight">
               Why Choose Our <br />
-              <span className="text-red-600">Laser Machines?</span>
+              <span className="text-[#f31524]">Laser Machines?</span>
             </h2>
             <p className="text-lg text-gray-600 mb-12">
               We combine world-class technology with local expertise to deliver
@@ -503,8 +503,8 @@ export default function GoogleAds() {
                   key={idx}
                   className="flex gap-5 bg-white p-6  border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
                 >
-                  <div className="w-12 h-12 flex-shrink-0 bg-red-50 flex items-center justify-center  mt-1">
-                    <CheckCircle2 className="w-6 h-6 text-red-600" />
+                  <div className="w-12 h-12 flex-shrink-0 bg-[#f31524]/10 flex items-center justify-center  mt-1">
+                    <CheckCircle2 className="w-6 h-6 text-[#f31524]" />
                   </div>
                   <div>
                     <h4 className="text-xl font-bold text-gray-900 mb-2 font-primary">
@@ -529,7 +529,7 @@ export default function GoogleAds() {
               </div>
               <div className="p-6">
                 <div className="flex justify-between items-center mb-4">
-                  <span className="text-xs font-bold bg-red-100 text-red-700 px-3 py-1  uppercase tracking-wide">
+                  <span className="text-xs font-bold bg-[#f31524]/10 text-[#f31524] px-3 py-1  uppercase tracking-wide">
                     Best Seller
                   </span>
                   <div className="flex gap-1">
@@ -555,12 +555,12 @@ export default function GoogleAds() {
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-5xl font-primary font-light mb-16 tracking-tight">
             Dedicated{" "}
-            <span className="font-medium text-red-500">Service & Support</span>
+            <span className="font-medium text-[#f31524]">Service & Support</span>
           </h2>
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div className="bg-zinc-800/50 p-10  border border-zinc-700 hover:bg-zinc-800 transition-all hover:-translate-y-2">
-              <div className="w-20 h-20 mx-auto bg-black rounded-full flex items-center justify-center mb-8 shadow-lg border border-zinc-700">
-                <Settings className="w-10 h-10 text-red-500" />
+            <div className="bg-zinc-800/50 p-10  border border-zinc-700 hover:bg-zinc-800 transition-all hover:-translate-y-2 group">
+              <div className="w-20 h-20 mx-auto bg-black rounded-full flex items-center group-hover:bg-gray-200 justify-center mb-8 shadow-lg border border-zinc-700">
+                <Settings className="w-10 h-10 text-[#f31524]" />
               </div>
               <h3 className="text-2xl font-bold mb-4 font-primary">
                 Free Installation Support
@@ -570,9 +570,9 @@ export default function GoogleAds() {
                 get you started immediately.
               </p>
             </div>
-            <div className="bg-zinc-800/50 p-10  border border-zinc-700 hover:bg-zinc-800 transition-all hover:-translate-y-2">
-              <div className="w-20 h-20 mx-auto bg-black rounded-full flex items-center justify-center mb-8 shadow-lg border border-zinc-700">
-                <Users className="w-10 h-10 text-red-500" />
+            <div className="bg-zinc-800/50 p-10  border border-zinc-700 hover:bg-zinc-800 transition-all hover:-translate-y-2 group">
+              <div className="w-20 h-20 mx-auto bg-black rounded-full flex items-center group-hover:bg-gray-200 justify-center mb-8 shadow-lg border border-zinc-700">
+                <Users className="w-10 h-10 text-[#f31524]" />
               </div>
               <h3 className="text-2xl font-bold mb-4 font-primary">
                 Service & Maintenance
@@ -589,7 +589,7 @@ export default function GoogleAds() {
       <Testimonials />
       {/* 9. FINAL CTA */}
 
-      <Section className="relative bg-red-800 text-white text-center pb-24">
+      <Section className="relative bg-[#f31524] text-white text-center pb-24">
         {/* Background Image */}
         <div
           className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
@@ -616,7 +616,7 @@ export default function GoogleAds() {
 
           {/* Subtitle */}
           <motion.p
-            className="text-lg md:text-xl lg:text-2xl text-red-100 max-w-3xl mx-auto mb-16 font-light leading-relaxed bg-transparent"
+            className="text-lg md:text-xl lg:text-2xl text-gray-400 max-w-3xl mx-auto mb-16 font-light leading-relaxed bg-transparent"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -640,14 +640,13 @@ export default function GoogleAds() {
               >
                 {/* Icon */}
                 <motion.div
-                  className="w-8 h-8 bg-white/20 flex items-center justify-center text-yellow-300 flex-shrink-0"
+                  className="w-8 h-8 bg-white/20 flex items-center justify-center text-red-400 flex-shrink-0"
                   whileHover={{
                     scale: 1.1,
-                    backgroundColor: "rgb(255, 255, 255, 0.3)",
                   }}
                   transition={{ duration: 0.3 }}
                 >
-                  <CheckCircle2 className="w-5 h-5 text-yellow-300 bg-transparent" />
+                  <CheckCircle2 className="w-5 h-5 text-red-500 bg-transparent" />
                 </motion.div>
 
                 {/* Text */}
@@ -668,7 +667,7 @@ export default function GoogleAds() {
           >
             <motion.button
               onClick={handleOpenForm}
-              className="bg-white text-red-800 hover:bg-gray-300 hover:text-red-800 px-10 py-4 lg:px-12 lg:py-5 text-lg lg:text-xl font-medium border border-white shadow-lg hover:shadow-xl transition-all duration-300"
+              className="bg-white text-[#f31524] hover:bg-gray-300 hover:text-[#f31524] px-10 py-4 lg:px-12 lg:py-5 text-lg lg:text-xl font-medium border border-white shadow-lg hover:shadow-xl transition-all duration-300"
               whileTap={{ scale: 0.98 }}
             >
               Contact Us for a Demo or Quote

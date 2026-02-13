@@ -42,9 +42,7 @@ const Clients: React.FC = () => {
   }, []);
 
   // Split into two halves for marquee rows
-  const mid = Math.ceil(clients.length / 2);
-  const row1 = clients.slice(0, mid);
-  const row2 = clients.slice(mid);
+  const row2 = clients.slice(Math.ceil(clients.length / 2));
 
   // Pause/resume marquee animation on hover
   useEffect(() => {
@@ -91,7 +89,7 @@ const Clients: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20 bg-white">
-        <svg className="animate-spin h-10 w-10 text-red-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <svg className="animate-spin h-10 w-10 text-[#f31524]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
         </svg>
@@ -109,11 +107,10 @@ const Clients: React.FC = () => {
 
   return (
     <section className="relative py-16 lg:py-24 bg-white overflow-hidden" aria-label="Our Clients">
-      {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5 bg-white">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-red-800 filter blur-3xl"></div>
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#f31524] filter blur-3xl"></div>
         <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-gray-900 filter blur-3xl"></div>
-        <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-red-600 filter blur-3xl"></div>
+        <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-[#f31524]/60 filter blur-3xl"></div>
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-transparent">
@@ -176,7 +173,7 @@ const Clients: React.FC = () => {
               {[...row2, ...row2, ...row2].map((client, idx) => (
                 <motion.div
                   key={`row2-${idx}`}
-                  className="group flex-shrink-0 w-40 h-20 sm:w-48 sm:h-24 lg:w-56 lg:h-28 bg-white shadow-sm hover:shadow-md flex items-center justify-center p-4 sm:p-5 lg:p-6 transition-all duration-500 border border-gray-200 hover:border-red-800/30"
+                  className="group flex-shrink-0 w-40 h-20 sm:w-48 sm:h-24 lg:w-56 lg:h-28 bg-white shadow-sm hover:shadow-md flex items-center justify-center p-4 sm:p-5 lg:p-6 transition-all duration-500 border border-gray-200 hover:border-[#f31524]/30"
                   style={{ 
                     transition: 'all 0.5s cubic-bezier(0.4,0,0.2,1)',
                   }}

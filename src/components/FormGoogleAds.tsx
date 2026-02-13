@@ -177,7 +177,7 @@ const FormGoogleAds: React.FC<FormGoogleAdsProps> = ({
           onClick={(e) => e.stopPropagation()}
         >
           {/* Decorative Header Background */}
-          <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-red-800 via-red-600 to-red-800" />
+          <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#f31524] via-[#f31524]/80 to-[#f31524]" />
 
           {/* Header */}
           <div className="relative bg-white px-6 sm:px-8 pt-8 pb-6 border-b border-gray-200">
@@ -212,7 +212,7 @@ const FormGoogleAds: React.FC<FormGoogleAdsProps> = ({
                 >
                   <label className="block text-sm font-medium text-gray-700 mb-2 bg-transparent">
                     {field.label}
-                    {field.required && <span className="text-red-800 ml-1 bg-transparent">*</span>}
+                    {field.required && <span className="text-[#f31524] ml-1 bg-transparent">*</span>}
                   </label>
 
                   <div className="relative bg-transparent">
@@ -224,7 +224,7 @@ const FormGoogleAds: React.FC<FormGoogleAdsProps> = ({
                         <textarea
                           value={formData[field.id] || ''}
                           onChange={(e) => handleInputChange(field.id, e.target.value)}
-                          className="w-full pl-12 pr-4 py-3 bg-white text-gray-900 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-800 focus:border-transparent transition-all duration-300 resize-none"
+                          className="w-full pl-12 pr-4 py-3 bg-white text-gray-900 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#f31524] focus:border-transparent transition-all duration-300 resize-none"
                           placeholder={field.placeholder}
                           rows={4}
                         />
@@ -238,7 +238,7 @@ const FormGoogleAds: React.FC<FormGoogleAdsProps> = ({
                           type={field.type}
                           value={formData[field.id] || ''}
                           onChange={(e) => handleInputChange(field.id, e.target.value)}
-                          className="w-full pl-12 pr-4 py-3 bg-white text-gray-900 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-800 focus:border-transparent transition-all duration-300"
+                          className="w-full pl-12 pr-4 py-3 bg-white text-gray-900 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#f31524] focus:border-transparent transition-all duration-300"
                           placeholder={field.placeholder}
                         />
                       </div>
@@ -248,7 +248,7 @@ const FormGoogleAds: React.FC<FormGoogleAdsProps> = ({
                   <AnimatePresence>
                     {errors[field.id] && (
                       <motion.p
-                        className="mt-2 text-sm text-red-800 bg-transparent"
+                        className="mt-2 text-sm text-[#f31524] bg-transparent"
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
@@ -264,7 +264,7 @@ const FormGoogleAds: React.FC<FormGoogleAdsProps> = ({
               <AnimatePresence>
                 {submitError && (
                   <motion.div
-                    className="text-sm text-red-800 bg-red-50 px-4 py-3 border border-red-200"
+                    className="text-sm text-[#f31524] bg-[#f31524]/10 px-4 py-3 border border-[#f31524]/20"
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
@@ -279,7 +279,7 @@ const FormGoogleAds: React.FC<FormGoogleAdsProps> = ({
                 <motion.button
                   type="submit"
                   disabled={isSubmitting || success}
-                  className="w-full py-4 px-6 bg-red-800 text-white hover:bg-red-900 font-medium flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-300 shadow-lg hover:shadow-xl"
+                  className="w-full py-4 px-6 bg-[#f31524] text-white hover:bg-[#f31524]/90 font-medium flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-300 shadow-lg hover:shadow-xl"
                   whileHover={!isSubmitting && !success ? { y: -2 } : {}}
                   whileTap={!isSubmitting && !success ? { scale: 0.98 } : {}}
                 >

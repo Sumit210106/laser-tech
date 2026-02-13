@@ -285,11 +285,11 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
               }}
               className={`group relative px-8 py-4 font-semibold transition-all duration-300 border-2 flex items-center justify-center gap-3 overflow-hidden ${
                 activeCategory === category.id
-                  ? 'bg-red-600 text-white border-red-600 shadow-lg shadow-red-600/20'
-                  : 'bg-white text-gray-700 border-gray-200 hover:border-red-600 hover:shadow-md'
+                  ? 'bg-[#f31524] text-white border-[#f31524] shadow-lg shadow-[#f31524]/20'
+                  : 'bg-white text-gray-700 border-gray-200 hover:border-[#f31524] hover:shadow-md'
               }`}
             >
-              <span className={`transition-colors ${activeCategory === category.id ? 'text-white' : 'text-red-600 group-hover:text-red-700'}`}>
+              <span className={`transition-colors ${activeCategory === category.id ? 'text-white' : 'text-[#f31524] group-hover:text-[white]/90'}`}>
                 {category.icon}
               </span>
               <span className="hidden sm:inline">{category.name}</span>
@@ -311,7 +311,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
             <p className="text-lg text-gray-600 mb-2 font-secondary">
               {categories.find(c => c.id === activeCategory)?.description}
             </p>
-            <p className="text-sm text-red-600 font-semibold uppercase tracking-wider">
+            <p className="text-sm text-[#f31524] font-semibold uppercase tracking-wider">
               {categories.find(c => c.id === activeCategory)?.tagline}
             </p>
           </motion.div>
@@ -342,7 +342,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                   }`}
                 >
                   {/* FRONT OF CARD */}
-                  <div className="absolute w-full h-full backface-hidden bg-white border border-gray-200 hover:border-red-600/40 transition-all duration-500 shadow-sm hover:shadow-xl group overflow-hidden">
+                  <div className="absolute w-full h-full backface-hidden bg-white border border-gray-200 hover:border-[#f31524]/40 transition-all duration-500 shadow-sm hover:shadow-xl group overflow-hidden">
                     {/* Product Image */}
                     <div className="h-56 relative overflow-hidden bg-gray-100">
                       {product.imageLink ? (
@@ -360,7 +360,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       
                       {/* Category Badge */}
-                      <div className="absolute top-4 left-4 bg-red-600 text-white px-4 py-1.5 text-xs font-bold uppercase tracking-wider">
+                      <div className="absolute top-4 left-4 bg-[#f31524] text-white px-4 py-1.5 text-xs font-bold uppercase tracking-wider">
                         {categories.find(c => c.id === activeCategory)?.name.split(' ')[0]}
                       </div>
                     </div>
@@ -368,7 +368,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                     {/* Content */}
                     <div className="p-6 flex flex-col h-[calc(100%-14rem)]">
                       <div className="flex-1">
-                        <h3 className="text-xl font-primary font-bold mb-2 text-gray-900 leading-tight group-hover:text-red-600 transition-colors">
+                        <h3 className="text-xl font-primary font-bold mb-2 text-gray-900 leading-tight group-hover:text-[#f31524] transition-colors">
                           {product.name}
                         </h3>
                         
@@ -380,7 +380,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                         <div className="space-y-2">
                           {product.specs.slice(0, 2).map((spec, idx) => (
                             <div key={idx} className="flex items-start gap-2">
-                              <CheckCircle2 className="w-4 h-4 text-red-600 mt-0.5 flex-shrink-0" />
+                              <CheckCircle2 className="w-4 h-4 text-[#f31524] mt-0.5 flex-shrink-0" />
                               <span className="text-gray-600 text-xs leading-relaxed">{spec}</span>
                             </div>
                           ))}
@@ -391,8 +391,8 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                       <div className="pt-4 border-t border-gray-100 mt-4">
                         <div className="flex items-center justify-between">
                           <span className="text-gray-400 text-xs font-medium">Click for full details</span>
-                          <div className="w-8 h-8 bg-red-50 flex items-center justify-center group-hover:bg-red-600 transition-colors">
-                            <ArrowRight className="w-4 h-4 text-red-600 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+                          <div className="w-8 h-8 bg-[#f31524]/10 flex items-center justify-center group-hover:bg-[#f31524] transition-colors">
+                            <ArrowRight className="w-4 h-4 text-[#f31524] group-hover:text-white group-hover:translate-x-0.5 transition-all" />
                           </div>
                         </div>
                       </div>
@@ -400,10 +400,10 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                   </div>
 
                   {/* BACK OF CARD */}
-                  <div className="absolute w-full h-full backface-hidden rotate-y-180 bg-white border-2 border-red-600 shadow-xl overflow-hidden">
+                  <div className="absolute w-full h-full backface-hidden rotate-y-180 bg-white border-2 border-[#f31524] shadow-xl overflow-hidden">
                     <div className="h-full overflow-y-auto p-6">
                       {/* Header */}
-                      <div className="mb-5 pb-4 border-b-2 border-red-600">
+                      <div className="mb-5 pb-4 border-b-2 border-[#f31524]">
                         <h3 className="text-lg font-primary font-bold text-gray-900 leading-tight">
                           {product.name}
                         </h3>
@@ -411,8 +411,8 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                       
                       {/* Specifications */}
                       <div className="mb-5">
-                        <h4 className="text-xs font-bold text-red-600 mb-3 uppercase tracking-wider flex items-center gap-2">
-                          <span className="w-1 h-4 bg-red-600" />
+                        <h4 className="text-xs font-bold text-[#f31524] mb-3 uppercase tracking-wider flex items-center gap-2">
+                          <span className="w-1 h-4 bg-[#f31524]" />
                           Specifications
                         </h4>
                         <div className="space-y-2">
@@ -427,15 +427,15 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
 
                       {/* Applications */}
                       <div className="mb-5">
-                        <h4 className="text-xs font-bold text-red-600 mb-3 uppercase tracking-wider flex items-center gap-2">
-                          <span className="w-1 h-4 bg-red-600" />
+                        <h4 className="text-xs font-bold text-[#f31524] mb-3 uppercase tracking-wider flex items-center gap-2">
+                          <span className="w-1 h-4 bg-[#f31524]" />
                           Applications
                         </h4>
                         <div className="flex flex-wrap gap-2">
                           {product.applications.map((app, idx) => (
                             <span
                               key={idx}
-                              className="px-3 py-1.5 bg-gray-50 text-gray-700 text-xs font-medium border border-gray-200 hover:bg-red-50 hover:border-red-200 hover:text-red-700 transition-colors"
+                              className="px-3 py-1.5 bg-gray-50 text-gray-700 text-xs font-medium border border-gray-200 hover:bg-[#f31524]/10 hover:border-[#f31524]/20 hover:text-[#f31524] transition-colors"
                             >
                               {app}
                             </span>
@@ -445,8 +445,8 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
 
                       {/* Benefits */}
                       <div className="mb-5">
-                        <h4 className="text-xs font-bold text-red-600 mb-3 uppercase tracking-wider flex items-center gap-2">
-                          <span className="w-1 h-4 bg-red-600" />
+                        <h4 className="text-xs font-bold text-[#f31524] mb-3 uppercase tracking-wider flex items-center gap-2">
+                          <span className="w-1 h-4 bg-[#f31524]" />
                           Benefits
                         </h4>
                         <div className="space-y-2">
@@ -463,7 +463,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                       <div className="space-y-2 pt-4 border-t border-gray-200">
                         <button
                           onClick={handleGetQuote}
-                          className="w-full px-4 py-3 bg-red-600 text-white font-semibold hover:bg-red-700 transition-all text-sm flex items-center justify-center gap-2 group shadow-md hover:shadow-lg"
+                          className="w-full px-4 py-3 bg-[#f31524] text-white font-semibold hover:bg-[#f31524]/90 transition-all text-sm flex items-center justify-center gap-2 group shadow-md hover:shadow-lg"
                         >
                           Get Quote
                           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -475,7 +475,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="w-full px-4 py-2.5 border-2 border-gray-200 text-gray-700 font-medium hover:border-red-600 hover:text-red-600 transition-colors text-sm flex items-center justify-center gap-2"
+                            className="w-full px-4 py-2.5 border-2 border-gray-200 text-gray-700 font-medium hover:border-[#f31524] hover:text-[#f31524] transition-colors text-sm flex items-center justify-center gap-2"
                           >
                             View Full Details
                             <ExternalLink className="w-3.5 h-3.5" />
@@ -503,7 +503,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
           </p>
           <button
             onClick={onRequestQuote}
-            className="px-10 py-4 bg-red-600 text-white font-semibold hover:bg-red-700 transition-all shadow-lg hover:shadow-xl inline-flex items-center gap-3 group"
+            className="px-10 py-4 bg-[#f31524] text-white font-semibold hover:bg-[#f31524]/90 transition-all shadow-lg hover:shadow-xl inline-flex items-center gap-3 group"
           >
             Request Custom Configuration
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

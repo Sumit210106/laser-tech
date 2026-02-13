@@ -104,10 +104,10 @@ const Testimonials: React.FC = () => {
     setIsAutoPlaying(false);
   };
 
-  // Get visible testimonials for desktop (2 cards per row, 4 total)
+  // Get visible testimonials for desktop (2 cards per row, 1 row total)
   const getVisibleTestimonials = () => {
     const testimonials = [];
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 2; i++) {
       const index = (currentIndex + i) % TESTIMONIALS.length;
       testimonials.push(TESTIMONIALS[index]);
     }
@@ -144,9 +144,8 @@ const Testimonials: React.FC = () => {
 
   return (
     <section className="relative py-16 lg:py-24 bg-gray-100 overflow-hidden">
-      {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5 bg-gray-100">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-red-800 filter blur-3xl"></div>
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#f31524] filter blur-3xl"></div>
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gray-900 filter blur-3xl"></div>
       </div>
 
@@ -242,7 +241,7 @@ const Testimonials: React.FC = () => {
         <div className="flex items-center justify-center gap-4 mt-12 bg-transparent">
           <motion.button
             onClick={handlePrev}
-            className="p-3 bg-white text-gray-900 border border-gray-200 hover:bg-red-800 hover:text-white hover:border-red-800 transition-all duration-300 shadow-sm"
+            className="p-3 bg-white text-gray-900 border border-gray-200 hover:bg-[#f31524] hover:text-white hover:border-[#f31524] transition-all duration-300 shadow-sm"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             aria-label="Previous testimonial"
@@ -258,7 +257,7 @@ const Testimonials: React.FC = () => {
                 onClick={() => handleDotClick(index)}
                 className={`w-2 h-2 transition-all duration-300 ${
                   index === currentIndex
-                    ? 'bg-red-800 w-8'
+                    ? 'bg-[#f31524] w-8'
                     : 'bg-gray-300 hover:bg-gray-400'
                 }`}
                 aria-label={`Go to testimonial ${index + 1}`}
@@ -268,7 +267,7 @@ const Testimonials: React.FC = () => {
 
           <motion.button
             onClick={handleNext}
-            className="p-3 bg-white text-gray-900 border border-gray-200 hover:bg-red-800 hover:text-white hover:border-red-800 transition-all duration-300 shadow-sm"
+            className="p-3 bg-white text-gray-900 border border-gray-200 hover:bg-[#f31524] hover:text-white hover:border-[#f31524] transition-all duration-300 shadow-sm"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             aria-label="Next testimonial"
@@ -307,24 +306,24 @@ const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({ testimonial }
               const target = e.target as HTMLImageElement;
               target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
                 testimonial.name
-              )}&background=991b1b&color=fff&size=128`;
+              )}&background=f31524&color=fff&size=128`;
             }}
           />
         </div>
       </div>
 
       {/* Header Box with Name and Designation */}
-      <div className="relative bg-red-800 text-white px-6 py-4 -mx-6 -mt-6 mb-6 lg:mb-8 rounded-tl-3xl rounded-br-[80px] z-10">
+      <div className="relative bg-whiteBgButtonBg  hover:bg-whiteBgButtonBg text-white px-6 py-4 -mx-6 -mt-6 mb-6 lg:mb-8 rounded-tl-3xl rounded-br-[80px] z-10">
         <h3 className="text-lg lg:text-xl font-medium bg-transparent text-white mb-1">
           {testimonial.name}
         </h3>
-        <p className="text-sm lg:text-base text-red-100 font-light bg-transparent">
+        <p className="text-sm lg:text-base text-red-50 font-light bg-transparent">
           {testimonial.designation}
         </p>
       </div>
 
       {/* Left Border Line */}
-      <div className="absolute left-0 top-24 bottom-0 w-1 bg-red-800 rounded-full"></div>
+      <div className="absolute left-0 top-24 bottom-0 w-1 bg-whiteBgButtonBg  hover:bg-whiteBgButtonBg rounded-full"></div>
 
       {/* Content Area */}
       <div className="pl-4 lg:pl-6 flex-1 flex flex-col bg-transparent">
