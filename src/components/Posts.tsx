@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { Search, Calendar, Clock, User, Tag, ChevronRight, Loader2 } from "lucide-react";
+// import { Search, Calendar, Clock, User, Tag, ChevronRight, Loader2 } from "lucide-react";
+import { Search, ChevronRight, Loader2 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 const logo = 'https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/page/dark_BACKGROUND.jpg' ;
 import Loading from "./Loading";
@@ -7,7 +8,7 @@ import Loading from "./Loading";
 const POSTS_PER_PAGE = 9;
 
 const Posts = () => {
-  const [posts, setPosts] = useState([]);
+  const [posts, setPosts] = useState<any[]>([]);
   const [filteredPosts, setFilteredPosts] = useState([]);
   const [displayedPosts, setDisplayedPosts] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
@@ -60,9 +61,9 @@ const Posts = () => {
       setPosts(data || []);
       
       // Extract unique tags
-      const tagsSet = new Set();
+      const tagsSet:any = new Set();
       data?.forEach(post => {
-        post.tags?.forEach(tag => tagsSet.add(tag));
+        post.tags?.forEach((tag:any) => tagsSet.add(tag));
       });
       setAllTags(Array.from(tagsSet));
       
@@ -74,11 +75,11 @@ const Posts = () => {
   };
 
   const filterPosts = () => {
-    let filtered = [...posts];
+    let filtered:any = [...posts];
 
     // Search filter
     if (searchQuery) {
-      filtered = filtered.filter(post =>
+      filtered = filtered.filter((post:any) =>
         post.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
         post.summary?.toLowerCase().includes(searchQuery.toLowerCase()) ||
         post.author?.toLowerCase().includes(searchQuery.toLowerCase())
@@ -87,7 +88,7 @@ const Posts = () => {
 
     // Tag filter
     if (selectedTag) {
-      filtered = filtered.filter(post =>
+      filtered = filtered.filter((post:any) =>
         post.tags?.includes(selectedTag)
       );
     }
@@ -112,16 +113,16 @@ const Posts = () => {
     }, 500);
   };
 
-  const formatDate = (dateString) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric"
-    });
-  };
+  // const formatDate:any = (dateString:any) => {
+  //   const date = new Date(dateString);
+  //   return date.toLocaleDateString("en-US", {
+  //     year: "numeric",
+  //     month: "short",
+  //     day: "numeric"
+  //   });
+  // };
 
-  const handlePostClick = (postId) => {
+  const handlePostClick = (postId:any) => {
     window.location.href = `/blog/${postId}`;
   };
 
@@ -195,7 +196,7 @@ const Posts = () => {
           ) : (
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-                {displayedPosts.map((post) => (
+                {displayedPosts.map((post:any) => (
                   <article
                     key={post.id}
                     onClick={() => handlePostClick(post.id)}

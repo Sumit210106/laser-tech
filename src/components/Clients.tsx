@@ -53,14 +53,7 @@ const Clients = () => {
     const row1Element = row1Ref.current;
     const row2Element = row2Ref.current;
 
-    if (row1Element) {
-      row1Element.addEventListener('mouseenter', () => handleMouseEnter(row1Ref));
-      row1Element.addEventListener('mouseleave', () => handleMouseLeave(row1Ref));
-    }
-    if (row2Element) {
-      row2Element.addEventListener('mouseenter', () => handleMouseEnter(row2Ref));
-      row2Element.addEventListener('mouseleave', () => handleMouseLeave(row2Ref));
-    }
+    
 
     return () => {
       if (row1Element) {
@@ -151,7 +144,7 @@ const Clients = () => {
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         @keyframes marquee-left {
           0% { transform: translateX(0); }
           100% { transform: translateX(-33.333%); }

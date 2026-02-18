@@ -137,7 +137,7 @@ function sortWithPreferred(items:any[], getKey:any, orderList:any[]) {
 /* -------------------------------------------------------
    ⭐ PRODUCT PRIORITY SORTING (C SERIES FIRST)
 ---------------------------------------------------------*/
-function sortProductsByPriority(products) {
+function sortProductsByPriority(products:any) {
   return [...products].sort((a, b) => {
     const aC = a.name.toLowerCase().includes("c series");
     const bC = b.name.toLowerCase().includes("c series");
@@ -168,11 +168,11 @@ const fetchProducts = async () => {
 /* -------------------------------------------------------
    CATEGORY GROUPING ENGINE
 ---------------------------------------------------------*/
-const getCategoryList = (products) => {
-  const grouped = {};
+const getCategoryList = (products:any) => {
+  const grouped:any = {};
 
-  products.forEach((p) => {
-    const seg = p.Segment;
+  products.forEach((p:any) => {
+    const seg:any = p.Segment;
     const sub = normalizeSubcategory(p.SubCategory);
 
     if (!grouped[seg]) grouped[seg] = { subs: new Set(), products: [] };
@@ -212,7 +212,7 @@ const getCategoryList = (products) => {
     };
   });
 
-  return sortWithPreferred(result, (c) => c.name, CATEGORY_ORDER);
+  return sortWithPreferred(result, (c:any) => c.name, CATEGORY_ORDER);
 };
 
 /* -------------------------------------------------------
@@ -238,7 +238,7 @@ export default function Product() {
   const isInitial = useRef(true);
 
   useEffect(() => {
-    fetchProducts().then((data) => {
+    fetchProducts().then((data:any) => {
       setProducts(data);
       setLoading(false);
     });
@@ -263,7 +263,7 @@ export default function Product() {
   ---------------------------------------------------------*/
   const filteredProducts = useMemo(() => {
     if (!category) return [];
-    const items = category.products.filter((p) => p.subcategory === sub);
+    const items = category.products.filter((p:any) => p.subcategory === sub);
     return sortProductsByPriority(items);
   }, [category, sub]);
 
