@@ -31,6 +31,7 @@ import LoadingSpinner from "./components/LoadingSpinner";
 // const CustomerStoriesTemplate = lazy(() => import("./pages/CustomerStoriesTemplate"));
 
 const GoogleAds = lazy(() => import("./tempComponents/GoogleAds"));
+const GoogleAdsOld = lazy(() => import("./pages/GoogleAds"));
 
 function App() {
   return (
@@ -62,7 +63,8 @@ function App() {
           <Route path="/customer-stories" element={<CustomerStories />} /> */}
           {/* <Route path="/customer-stories/:slug" element={<CustomerStoriesTemplate />} /> */}
           <Route path="/" element={<GoogleAds />} />
-          <Route path="/google-ads" element={<GoogleAds />} />
+          <Route path="/google-ads-new" element={<GoogleAds />} />
+          <Route path="/google-ads-old" element={<GoogleAdsOld />} />
         </Routes>
       </Suspense>
       <Chatbot />
