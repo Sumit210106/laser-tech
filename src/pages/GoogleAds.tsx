@@ -5,7 +5,6 @@ import {
   Settings,
   ShieldCheck,
   Users,
-  Zap,
   Globe2,
   Wrench,
 } from "lucide-react";
@@ -16,6 +15,7 @@ import ClientGoogle from "../components/ClientLogoGoogleAds";
 import FormGoogleAds from "../components/FormGoogleAds";
 import ProductsGoogle from "../components/ProductsGoogle";
 import CoreSellingPoints from "../components/CoreSellingPoints";
+import BannerImage from "../../public/BannerGoogle.png";
 
 const METRICS = [
   { id: 1, label: "Machine Installations", value: "6500+", icon: Settings },
@@ -24,11 +24,7 @@ const METRICS = [
   { id: 4, label: "Stationed Engineers", value: "50+", icon: Wrench },
 ];
 
-const BENEFITS = [
-  "Expert Consultation",
-  "Customized Machine Configuration",
-  "Installation & Ongoing Support",
-];
+
 
 const workflowSteps = [
   
@@ -70,26 +66,70 @@ const workflowSteps = [
   },
 ];
 
-const USPS = [
+// const USPS = [
+//   {
+//     title: "Accuracy",
+//     desc: "Precision engineering for microscopic tolerance and consistent output.",
+//     icon: CheckCircle2,
+//   },
+//   {
+//     title: "Scalable Configurations",
+//     desc: "Customizable power and bed sizes to match your production needs.",
+//     icon: Settings,
+//   },
+//   {
+//     title: "Service-Support",
+//     desc: "Nationwide network with 50+ engineers ensuring max uptime.",
+//     icon: ShieldCheck,
+//   },
+//   {
+//     title: "Cutting Capacities",
+//     desc: "Versatile handling of various metals and thicknesses.",
+//     icon: Zap,
+//   },
+// ];
+
+const SERVICE_SUPPORT = [
   {
-    title: "Accuracy",
-    desc: "Precision engineering for microscopic tolerance and consistent output.",
+    id: 1,
+    title: "Pre-Sales Support",
     icon: CheckCircle2,
+    items: [
+      "Application consultation",
+      "Material compatibility guidance",
+      "Machine configuration recommendations",
+    ],
   },
   {
-    title: "Scalable Configurations",
-    desc: "Customizable power and bed sizes to match your production needs.",
+    id: 2,
+    title: "Installation & Training",
     icon: Settings,
+    items: [
+      "On-site installation support",
+      "Operator training programs",
+      "Software training & nesting guidance",
+    ],
   },
   {
-    title: "Service-Support",
-    desc: "Nationwide network with 50+ engineers ensuring max uptime.",
+    id: 3,
+    title: "After-Sales Support",
+    icon: Users,
+    items: [
+      "Dedicated service team",
+      "Remote & on-site technical assistance",
+      "Spare parts availability",
+      "Preventive maintenance guidance",
+    ],
+  },
+  {
+    id: 4,
+    title: "Out-of-Warranty Support",
     icon: ShieldCheck,
-  },
-  {
-    title: "Cutting Capacities",
-    desc: "Versatile handling of various metals and thicknesses.",
-    icon: Zap,
+    items: [
+      "On-demand service assistance",
+      "Component replacement & upgrades",
+      "AMC (Annual Maintenance Contract) options",
+    ],
   },
 ];
 
@@ -151,42 +191,42 @@ const Section = ({
   </section>
 );
 
-const SectionHeader = ({
-  title,
-  subtitle,
-  center = true,
-  light = false,
-}: {
-  title: string;
-  subtitle?: string;
-  center?: boolean;
-  light?: boolean;
-}) => (
-  <div className={`mb-16 ${center ? "text-center" : "text-left"}`}>
-    <h2
-      className={`text-3xl md:text-5xl font-primary font-medium mb-6 leading-tight ${
-        light ? "text-white" : "text-gray-900"
-      }`}
-    >
-      {title}
-    </h2>
-    {subtitle && (
-      <p
-        className={`text-lg md:text-xl font-secondary max-w-3xl mx-auto leading-relaxed ${
-          light ? "text-gray-300" : "text-gray-600"
-        }`}
-      >
-        {subtitle}
-      </p>
-    )}
-  </div>
-);
+// const SectionHeader = ({
+//   title,
+//   subtitle,
+//   center = true,
+//   light = false,
+// }: {
+//   title: string;
+//   subtitle?: string;
+//   center?: boolean;
+//   light?: boolean;
+// }) => (
+//   <div className={`mb-16 ${center ? "text-center" : "text-left"}`}>
+//     <h2
+//       className={`text-3xl md:text-5xl font-primary font-medium mb-6 leading-tight ${
+//         light ? "text-white" : "text-gray-900"
+//       }`}
+//     >
+//       {title}
+//     </h2>
+//     {subtitle && (
+//       <p
+//         className={`text-lg md:text-xl font-secondary max-w-3xl mx-auto leading-relaxed ${
+//           light ? "text-gray-300" : "text-gray-600"
+//         }`}
+//       >
+//         {subtitle}
+//       </p>
+//     )}
+//   </div>
+// );
 
 export default function GoogleAds() {
     const [isFormOpen, setIsFormOpen] = useState(false);
   
   const openForm = () => setIsFormOpen(true);
-  const closeForm = () => setIsFormOpen(false);
+  // const closeForm = () => setIsFormOpen(false);
 
   const handleOpenForm = () => setIsFormOpen(true);
   const handleCloseForm = () => setIsFormOpen(false);
@@ -203,7 +243,8 @@ export default function GoogleAds() {
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <img
-            src="https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/page/banner.png"
+            src={BannerImage}
+            // src="https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/page/banner.png"
             alt="Laser Machine Factory"
             className="w-full h-full object-cover opacity-50"
           />
@@ -396,20 +437,22 @@ export default function GoogleAds() {
             <div className="space-y-6">
               {[
                 {
-                  title: "Precision & Quality",
-                  desc: "Micron-level accuracy for zero-defect production.",
+                  title: "Comprehensive range of sheet & tube laser cutting machines",
                 },
                 {
-                  title: "Peak Productivity",
-                  desc: "High-speed cutting heads maximize throughput.",
+                  title: "Strong technical knowledge & application understanding",
                 },
                 {
-                  title: "Flexible Handling",
-                  desc: "Process copper, brass, aluminum, and steel with ease.",
+                  title: "Reliable service ecosystem",
                 },
                 {
-                  title: "User-Friendly",
-                  desc: "Intuitive CNC controls require minimal training.",
+                  title: "Proven installations across industries",
+                },
+                {
+                  title: "Long-term performance & durability",
+                },
+                {
+                  title: "Customer-centric solution approach",
                 },
               ].map((item, idx) => (
                 <div
@@ -423,9 +466,7 @@ export default function GoogleAds() {
                     <h4 className="text-xl font-bold text-gray-900 mb-2 font-primary">
                       {item.title}
                     </h4>
-                    <p className="text-gray-600 text-sm leading-relaxed">
-                      {item.desc}
-                    </p>
+                    
                   </div>
                 </div>
               ))}
@@ -465,36 +506,59 @@ export default function GoogleAds() {
 
       {/* 7. INSTALLATION & SERVICE (Key Features) */}
       <Section className="bg-zinc-900 text-white border-t border-zinc-800">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-5xl font-primary font-light mb-16 tracking-tight">
-            Dedicated{" "}
-            <span className="font-medium text-[#f31524]">Service & Support</span>
-          </h2>
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div className="bg-zinc-800/50 p-10  border border-zinc-700 hover:bg-zinc-800 transition-all hover:-translate-y-2 group">
-              <div className="w-20 h-20 mx-auto bg-black rounded-full flex items-center group-hover:bg-gray-200 justify-center mb-8 shadow-lg border border-zinc-700">
-                <Settings className="w-10 h-10 text-[#f31524]" />
-              </div>
-              <h3 className="text-2xl font-bold mb-4 font-primary">
-                Free Installation Support
-              </h3>
-              <p className="text-gray-400 leading-relaxed">
-                Complete setup and calibration included for applicable models to
-                get you started immediately.
-              </p>
-            </div>
-            <div className="bg-zinc-800/50 p-10  border border-zinc-700 hover:bg-zinc-800 transition-all hover:-translate-y-2 group">
-              <div className="w-20 h-20 mx-auto bg-black rounded-full flex items-center group-hover:bg-gray-200 justify-center mb-8 shadow-lg border border-zinc-700">
-                <Users className="w-10 h-10 text-[#f31524]" />
-              </div>
-              <h3 className="text-2xl font-bold mb-4 font-primary">
-                Service & Maintenance
-              </h3>
-              <p className="text-gray-400 leading-relaxed">
-                Dedicated service engineers providing 24/7 post-installation
-                assistance and annual maintenance.
-              </p>
-            </div>
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-primary font-light mb-4 tracking-tight">
+              Comprehensive{" "}
+              <span className="font-medium text-[#f31524]">Service & Support</span>
+            </h2>
+            <p className="text-lg text-gray-400 max-w-3xl mx-auto">
+              From initial consultation to long-term maintenance, we're with you every step of the way.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {SERVICE_SUPPORT.map((service) => {
+              const IconComponent = service.icon;
+              return (
+                <motion.div
+                  key={service.id}
+                  className="bg-zinc-800/50 border border-zinc-700 hover:border-[#f31524]/50 p-8 hover:bg-zinc-800/80 transition-all duration-300 hover:-translate-y-2 group"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: service.id * 0.1 }}
+                  viewport={{ once: true }}
+                  whileHover={{ borderColor: "#f31524" }}
+                >
+                  {/* Icon */}
+                  <div className="w-16 h-16 mx-auto bg-[#f31524]/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-[#f31524]/20 transition-all">
+                    <IconComponent className="w-8 h-8 text-[#f31524]" />
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-2xl font-bold mb-6 font-primary text-center text-white">
+                    {service.title}
+                  </h3>
+
+                  {/* Items */}
+                  <ul className="space-y-4">
+                    {service.items.map((item, idx) => (
+                      <motion.li
+                        key={idx}
+                        className="flex items-start gap-3 text-gray-300 text-sm leading-relaxed"
+                        initial={{ opacity: 0, x: -10 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.4, delay: (service.id * 0.1) + (idx * 0.05) }}
+                        viewport={{ once: true }}
+                      >
+                        <span className="w-1.5 h-1.5 bg-[#f31524] rounded-full flex-shrink-0 mt-2" />
+                        <span>{item}</span>
+                      </motion.li>
+                    ))}
+                  </ul>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </Section>
@@ -538,37 +602,6 @@ export default function GoogleAds() {
             Partner with Laser Technologies to enhance productivity, precision,
             and ROI for your manufacturing business.
           </motion.p>
-
-          {/* Benefits Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-16 text-left bg-transparent">
-            {BENEFITS.map((item, i) => (
-              <motion.div
-                key={i}
-                className="flex items-center gap-4 bg-white/10 text-white p-5 lg:p-6 border border-white/20 backdrop-blur-sm hover:bg-white/20 hover:border-white/30 transition-all duration-500"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: i * 0.1 + 0.3 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -4 }}
-              >
-                {/* Icon */}
-                <motion.div
-                  className="w-8 h-8 bg-white/20 flex items-center justify-center text-red-400 flex-shrink-0"
-                  whileHover={{
-                    scale: 1.1,
-                  }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <CheckCircle2 className="w-5 h-5 text-red-500 bg-transparent" />
-                </motion.div>
-
-                {/* Text */}
-                <span className="font-medium text-base lg:text-lg text-white bg-transparent">
-                  {item}
-                </span>
-              </motion.div>
-            ))}
-          </div>
 
           {/* CTA Button */}
           <motion.div
