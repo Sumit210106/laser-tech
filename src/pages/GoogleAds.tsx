@@ -16,6 +16,7 @@ import FormGoogleAds from "../components/FormGoogleAds";
 import ProductsGoogle from "../components/ProductsGoogle";
 import CoreSellingPoints from "../components/CoreSellingPoints";
 import BannerImage from "../../public/BannerGoogle.png";
+import NavBar from "../tempComponents/Navbar";
 
 const METRICS = [
   { id: 1, label: "Machine Installations", value: "6500+", icon: Settings },
@@ -238,6 +239,7 @@ export default function GoogleAds() {
 
   return (
     <div className="bg-white min-h-screen font-secondary">
+      <NavBar/>
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[90vh] flex items-center bg-gray-900 text-white overflow-hidden">
         {/* Background Image */}
