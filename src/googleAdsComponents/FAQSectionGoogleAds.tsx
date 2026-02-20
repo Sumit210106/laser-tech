@@ -54,30 +54,19 @@ export default function FAQDecisionSupport() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="bg-white py-32 lg:py-40">
+    <section className="bg-white py-16 lg:py-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-
-        {/* Header */}
-        <div className="mb-20">
-          <div className="flex items-center gap-4 mb-8">
-            <span className="w-12 h-px bg-[#f31524]" />
-            <span className="text-xs tracking-[0.35em] uppercase text-[#f31524] font-medium">
-              Decision Support
-            </span>
-          </div>
-
-          <h2 className="text-5xl lg:text-6xl leading-[1.05] font-light text-[#0f172a]">
-            Critical Questions
-            <br />
-            <span className="text-neutral-400">
-              Before You Invest
-            </span>
-          </h2>
-
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-neutral-600 font-light">
-            Clear, direct answers to the most important buying questions asked by industrial manufacturers.
-          </p>
-        </div>
+        <motion.div 
+                  className="text-center mb-16 lg:mb-20 bg-transparent"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8 }}
+                  viewport={{ once: true }}
+                >
+                  <h2 className="text-4xl sm:text-5xl lg:text-6xl font-light text-gray-900 mb-4 tracking-wide bg-transparent">
+                     Frequently Asked Questions
+                  </h2>
+                </motion.div>
 
         {/* Accordion */}
         <div className="border border-neutral-200 bg-gray-100">
@@ -91,7 +80,7 @@ export default function FAQDecisionSupport() {
                   className="w-full flex items-center justify-between px-10 py-8 text-left bg-gray-50
                    hover:bg-neutral-50 transition-colors duration-300"
                 >
-                  <span className="text-lg font-medium text-[#0f172a] leading-snug ">
+                  <span className="text-xl font-medium text-[#0f172a] leading-snug ">
                     {item.q}
                   </span>
 

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Layers, Box, Zap, ExternalLink } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Layers, Box, Zap, ExternalLink, ChevronDown } from 'lucide-react';
 
 interface Product {
   id: string;
@@ -8,7 +8,6 @@ interface Product {
   shortDesc: string;
   image?: string;
   specs: string[];
-  applications: string[];
   benefits: string[];
   contentLink?: string;
   imageLink?: string;
@@ -18,35 +17,41 @@ interface Category {
   id: string;
   name: string;
   icon: React.ReactNode;
-  description: string;
-  tagline: string;
 }
 
 const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQuote }) => {
   const [activeCategory, setActiveCategory] = useState<string>('2d-sheet');
   const [flippedCard, setFlippedCard] = useState<string | null>(null);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const categories: Category[] = [
     {
       id: '2d-sheet',
       name: '2D Sheet Cutting',
-      icon: <Layers className="w-5 h-5" />,
-      description: 'High-precision flat sheet laser cutting machines',
-      tagline: 'Industry-leading sheet metal processing'
+      icon: <Layers className="w-5 h-5" />
     },
     {
       id: '3d-sheet',
       name: '3D Sheet Cutting',
-      icon: <Box className="w-5 h-5" />,
-      description: 'Advanced tube and pipe laser cutting systems',
-      tagline: 'Precision cutting for tubular profiles'
+      icon: <Box className="w-5 h-5" />
     },
     {
       id: 'combined',
       name: 'Combination Sheet Cutting',
-      icon: <Zap className="w-5 h-5" />,
-      description: 'Advanced 3D cutting, combination machines, and automation',
-      tagline: 'Next-generation manufacturing technology'
+      icon: <Zap className="w-5 h-5" />
     }
   ];
 
@@ -61,12 +66,6 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
           'Work area: 3000mm × 1500mm',
           'Fiber laser power: 1-15kW options',
           'Positioning accuracy: ±0.03mm'
-        ],
-        applications: [
-          'Automotive parts',
-          'Electronics enclosures', 
-          'Custom fabrication',
-          'Signage & displays'
         ],
         benefits: [
           'Fast cutting speeds with high precision',
@@ -87,12 +86,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
           'Exchange table system for continuous operation',
           'High-power fiber laser options'
         ],
-        applications: [
-          'High-volume production',
-          'Heavy industry',
-          'Shipbuilding components',
-          'Large structural parts'
-        ],
+       
         benefits: [
           'Doubles productivity with dual tables',
           'Zero downtime during loading/unloading',
@@ -114,12 +108,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
           'Round, square, rectangular profiles',
           'Automatic material loading'
         ],
-        applications: [
-          'Furniture frames',
-          'Fitness equipment',
-          'Railings & handrails',
-          'Display stands'
-        ],
+        
         benefits: [
           'Fast processing of standard tubes',
           'Multiple profile support',
@@ -139,12 +128,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
           'Automatic chuck positioning',
           'Bevel cutting capability'
         ],
-        applications: [
-          'Structural steel',
-          'Pipeline components',
-          'Long frame assemblies',
-          'Architectural elements'
-        ],
+        
         benefits: [
           'Handle extra-long tubes precisely',
           'Superior clamping stability',
@@ -166,12 +150,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
           'Quick changeover system',
           'Unified control interface'
         ],
-        applications: [
-          'Job shops requiring flexibility',
-          'Custom fabricators',
-          'Prototyping & R&D',
-          'Mixed production runs'
-        ],
+       
         benefits: [
           'Two machines in one footprint',
           'Maximize equipment utilization',
@@ -191,12 +170,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
           'Automatic focus control',
           'Advanced CAD/CAM integration'
         ],
-        applications: [
-          'Automotive body panels',
-          'Aerospace components',
-          'Complex metal art',
-          'Hydroformed parts'
-        ],
+        
         benefits: [
           'Cut complex shapes in single setup',
           'Eliminate multiple fixtures',
@@ -216,12 +190,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
           'Integrated scrap removal',
           'Remote monitoring capability'
         ],
-        applications: [
-          '24/7 unmanned production',
-          'High-mix manufacturing',
-          'Lights-out operations',
-          'Labor cost reduction'
-        ],
+       
         benefits: [
           'Reduce labor costs by 70%',
           'Maximize machine utilization',
@@ -246,7 +215,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
   };
 
   return (
-    <section className="py-20 md:py-28 bg-white">
+    <section className="pt-20 pb-16 md:pt-28 md:pb-16 bg-white">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -259,63 +228,104 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
           >
             Our Product Range
           </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-lg md:text-xl font-secondary max-w-3xl mx-auto leading-relaxed text-gray-600"
-          >
-            Machine configuration customized to your application
-          </motion.p>
         </div>
 
         {/* Category Navigation */}
-        <div className="flex flex-col sm:flex-row justify-center gap-4 mb-16">
-          {categories.map((category, idx) => (
-            <motion.button
-              key={category.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              onClick={() => {
-                setActiveCategory(category.id);
-                setFlippedCard(null);
-              }}
-              className={`group relative px-8 py-4 font-semibold transition-all duration-300 border-2 flex items-center justify-center gap-3 overflow-hidden ${
-                activeCategory === category.id
-                  ? 'bg-[#f31524] text-white border-[#f31524] shadow-lg shadow-[#f31524]/20'
-                  : 'bg-white text-gray-700 border-gray-200 hover:border-[#f31524] hover:shadow-md'
-              }`}
-            >
-              <span className={`transition-colors ${activeCategory === category.id ? 'text-white' : 'text-[#f31524] group-hover:text-[white]/90'}`}>
-                {category.icon}
-              </span>
-              <span className="hidden sm:inline">{category.name}</span>
-              <span className="sm:hidden">{category.name.split(' ')[0]}</span>
-            </motion.button>
-          ))}
+        <div className="mb-16">
+          {/* Mobile Custom Dropdown */}
+          <div className="block sm:hidden">
+            <div ref={dropdownRef} className="relative">
+              {/* Dropdown Trigger Button */}
+              <motion.button
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                className="w-full px-6 py-4 bg-white border-2 border-[#f31524] text-gray-900 font-semibold rounded-lg flex items-center justify-between hover:shadow-lg transition-all duration-300"
+              >
+                <span className="flex items-center gap-3">
+                  {categories.find(cat => cat.id === activeCategory)?.icon}
+                  {categories.find(cat => cat.id === activeCategory)?.name}
+                </span>
+                <motion.div
+                  animate={{ rotate: isDropdownOpen ? 180 : 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <ChevronDown className="w-5 h-5 text-gray-400" />
+                </motion.div>
+              </motion.button>
+
+              {/* Dropdown Menu */}
+              <AnimatePresence>
+                {isDropdownOpen && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.2 }}
+                    className="absolute top-full left-0 right-0 mt-3 bg-white border-2 border-[#f31524] rounded-lg shadow-xl z-50 overflow-hidden"
+                  >
+                    {categories.map((category, idx) => (
+                      <motion.button
+                        key={category.id}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.2, delay: idx * 0.05 }}
+                        onClick={() => {
+                          setActiveCategory(category.id);
+                          setFlippedCard(null);
+                          setIsDropdownOpen(false);
+                        }}
+                        className={`w-full px-6 py-4 flex bg-white border items-center gap-3 font-semibold transition-all duration-200 border-b border-gray-100 last:border-b-0 ${
+                          activeCategory === category.id
+                            ? 'bg-[#f31524]/10 text-[#f31524]'
+                            : 'text-gray-700 hover:bg-gray-50'
+                        }`}
+                      >
+                        <span className={activeCategory === category.id ? 'text-[#f31524]' : 'text-gray-400'}>
+                          {category.icon}
+                        </span>
+                        <span>{category.name}</span>
+                        {activeCategory === category.id && (
+                          <motion.div
+                            initial={{ opacity: 0, scale: 0 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            className="ml-auto w-2 h-2 bg-[#f31524] rounded-full"
+                          />
+                        )}
+                      </motion.button>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Desktop Buttons */}
+          <div className="hidden sm:flex flex-col sm:flex-row justify-center gap-4">
+            {categories.map((category, idx) => (
+              <motion.button
+                key={category.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                onClick={() => {
+                  setActiveCategory(category.id);
+                  setFlippedCard(null);
+                }}
+                className={`group relative px-8 py-4 font-semibold transition-all duration-300 border-2 flex items-center justify-center gap-3 overflow-hidden ${
+                  activeCategory === category.id
+                    ? 'bg-[#f31524] text-white border-[#f31524] shadow-lg shadow-[#f31524]/20'
+                    : 'bg-white text-gray-700 border-gray-200 hover:border-[#f31524] hover:shadow-md'
+                }`}
+              >
+                <span className={`transition-colors ${activeCategory === category.id ? 'text-white' : 'text-[#f31524] group-hover:text-[white]/90'}`}>
+                  {category.icon}
+                </span>
+                <span>{category.name}</span>
+              </motion.button>
+            ))}
+          </div>
         </div>
 
-        {/* Category Description */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeCategory}
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            transition={{ duration: 0.3 }}
-            className="text-center mb-12"
-          >
-            <p className="text-lg text-gray-600 mb-2 font-secondary">
-              {categories.find(c => c.id === activeCategory)?.description}
-            </p>
-            <p className="text-sm text-[#f31524] font-semibold uppercase tracking-wider">
-              {categories.find(c => c.id === activeCategory)?.tagline}
-            </p>
-          </motion.div>
-        </AnimatePresence>
 
         {/* Product Cards Grid */}
         <AnimatePresence mode="wait">
@@ -358,11 +368,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                       )}
                       {/* Gradient Overlay */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                      
-                      {/* Category Badge */}
-                      <div className="absolute top-4 left-4 bg-[#f31524] text-white px-4 py-1.5 text-xs font-bold uppercase tracking-wider">
-                        {categories.find(c => c.id === activeCategory)?.name.split(' ')[0]}
-                      </div>
+
                     </div>
 
                     {/* Content */}
@@ -421,24 +427,6 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                               <span className="w-1.5 h-1.5 bg-gray-400 mt-1.5 flex-shrink-0" />
                               <span className="text-gray-700 text-xs leading-relaxed">{spec}</span>
                             </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Applications */}
-                      <div className="mb-5">
-                        <h4 className="text-xs font-bold text-[#f31524] mb-3 uppercase tracking-wider flex items-center gap-2">
-                          <span className="w-1 h-4 bg-[#f31524]" />
-                          Applications
-                        </h4>
-                        <div className="flex flex-wrap gap-2">
-                          {product.applications.map((app, idx) => (
-                            <span
-                              key={idx}
-                              className="px-3 py-1.5 bg-gray-50 text-gray-700 text-xs font-medium border border-gray-200 hover:bg-[#f31524]/10 hover:border-[#f31524]/20 hover:text-[#f31524] transition-colors"
-                            >
-                              {app}
-                            </span>
                           ))}
                         </div>
                       </div>

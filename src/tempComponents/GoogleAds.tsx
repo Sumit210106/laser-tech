@@ -8,17 +8,17 @@ import {
 } from "lucide-react";
 import { useInView, animate, AnimatePresence } from "framer-motion";
 
-import Testimonials from "../components/TestimonialGoogleAds";
+import Testimonials from "../googleAdsComponents/TestimonialGoogleAds";
 // import ClientGoogle from "../components/ClientLogoGoogleAds";
 // import ProductsGoogle from "../components/ProductsGoogle";
 import Banner from "../../public/Banner.jpg"
-import FormGoogleAds from "../components/FormGoogleAds";
-import CoreSellingPoints from "../components/CoreSellingPoints";
+import FormGoogleAds from "../googleAdsComponents/FormGoogleAds";
+import CoreSellingPoints from "../googleAdsComponents/CoreSellingPointsGoogleAds";
 import IndustryApplications from "./IndustryApplications";
 import PainPoints from "./PainPoints";
 import ServiceSupport from "./ServiceSupport";
 import WhyChooseLT from "./WhyChooseLT";
-import FAQSection from "./FAQSection";
+import FAQSection from "../googleAdsComponents/FAQSectionGoogleAds";
 import MarketInsightsSection from "./MarketInsightsSection";
 import CTA from './CTA' ;
 

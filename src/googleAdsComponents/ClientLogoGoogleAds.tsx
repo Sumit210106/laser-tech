@@ -130,38 +130,7 @@ const Clients: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Top Marquee - Left to Right */}
-        {/* <div className="relative mb-8 lg:mb-12 bg-transparent">
-          <div className="flex overflow-hidden bg-transparent [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-            <div 
-              ref={row1Ref} 
-              className="flex gap-6 lg:gap-8 animate-marquee-left will-change-transform bg-transparent"
-            >
-              {[...row1, ...row1, ...row1].map((client, idx) => (
-                <motion.div
-                  key={`row1-${idx}`}
-                  className="group flex-shrink-0 w-40 h-20 sm:w-48 sm:h-24 lg:w-56 lg:h-28 bg-white shadow-sm hover:shadow-md flex items-center justify-center p-4 sm:p-5 lg:p-6 transition-all duration-500 border border-gray-200 hover:border-red-800/30"
-                  style={{ 
-                    transition: 'all 0.5s cubic-bezier(0.4,0,0.2,1)',
-                  }}
-                  whileHover={{ 
-                    y: -4, 
-                  }}
-                >
-                  <img
-                    src={client.image_url || ""}
-                    alt={`${client.name} logo`}
-                    className="max-w-full max-h-full object-contain bg-transparent"
-                    loading="lazy"
-                    width="200"
-                    height="80"
-                    decoding="async"
-                  />
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div> */}
+        
 
         {/* Bottom Marquee - Right to Left */}
         <div className="relative bg-transparent">
@@ -184,10 +153,10 @@ const Clients: React.FC = () => {
                   <img
                     src={client.image_url || ""}
                     alt={`${client.name} logo`}
-                    className="max-w-full max-h-full object-contain bg-transparent"
+                    className="max-w-full max-h-full  bg-transparent overflow-hidden"
                     loading="lazy"
-                    width="200"
-                    height="80"
+                    width="300"
+                    height="100"
                     decoding="async"
                   />
                 </motion.div>

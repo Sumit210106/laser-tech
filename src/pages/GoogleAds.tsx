@@ -3,21 +3,24 @@ import {
   ArrowRight,
   CheckCircle2,
   Settings,
-  ShieldCheck,
   Users,
   Globe2,
   Wrench,
 } from "lucide-react";
 import { motion, useInView, animate, AnimatePresence } from "framer-motion";
 import "../index.css";
-import Testimonials from "../components/TestimonialGoogleAds";
-import ClientGoogle from "../components/ClientLogoGoogleAds";
-import FormGoogleAds from "../components/FormGoogleAds";
-import ProductsGoogle from "../components/ProductsGoogle";
-import CoreSellingPoints from "../components/CoreSellingPoints";
-import BannerImage from "../../public/BannerGoogle.png";
-import NavBar from "../tempComponents/Navbar";
-
+import Testimonials from "../googleAdsComponents/TestimonialGoogleAds";
+import ClientGoogle from "../googleAdsComponents/ClientLogoGoogleAds";
+import FormGoogleAds from "../googleAdsComponents/FormGoogleAds";
+import ProductsGoogle from "../googleAdsComponents/ProductsGoogle";
+import CoreSellingPoints from "../googleAdsComponents/CoreSellingPointsGoogleAds";
+import FAQSection from "../googleAdsComponents/FAQSectionGoogleAds";
+import NavBar from "../googleAdsComponents/NavbarGoogleAds";
+import Service from "../googleAdsComponents/ServiceGoogleAds";
+import YTVideoGoogleAds from "../googleAdsComponents/YTVideoGoogleAds";
+import WorkflowCarousel from "../googleAdsComponents/WorkflowCarousel";
+const BannerImage =
+  "https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/GoogleAds/BannerGoogle.png";
 const METRICS = [
   { id: 1, label: "Machine Installations", value: "6500+", icon: Settings },
   { id: 2, label: "Clients Served", value: "7500+", icon: Users },
@@ -25,17 +28,14 @@ const METRICS = [
   { id: 4, label: "Stationed Engineers", value: "50+", icon: Wrench },
 ];
 
-
-
 const workflowSteps = [
-  
   {
     id: 1,
     number: "1",
     title: "Bending Solutions",
     description: "Smart automated bending for accurate forming.",
     bgImage:
-      "https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/products/sheet_cutting/Downstroke%20CNC%20Press%20Brake/Downstroke%20CNC%20Press...%201.jpg",
+      "https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/GoogleAds/3-products/Laser%20Tech%202.jpg",
     gradientFrom: "from-[#f31524]/30",
     numberColor: "text-[#f31524]/70",
     numberHoverColor: "#f31524",
@@ -47,7 +47,7 @@ const workflowSteps = [
     title: "Laser Cutting",
     description: "High-precision sheet & tube cutting for primary fabrication.",
     bgImage:
-      "https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/products/sheet_cutting/gh%20series/GH%20Series%201.jpg",
+      "https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/GoogleAds/3-products/Laser%20Tech%201.jpg",
     gradientFrom: "from-[#f31524]/30",
     numberColor: "text-[#f31524]/70",
     numberHoverColor: "#f31524",
@@ -59,7 +59,7 @@ const workflowSteps = [
     title: "Welding Solutions",
     description: "Seamless joining with handheld & robotic laser welding.",
     bgImage:
-      "https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/products/sheet_cutting/air-cooled/Air-cooled%201.jpg",
+      "https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/GoogleAds/3-products/Laser%20Tech%203.jpg",
     gradientFrom: "from-[#f31524]/30",
     numberColor: "text-[#f31524]/70",
     numberHoverColor: "#f31524",
@@ -67,72 +67,6 @@ const workflowSteps = [
   },
 ];
 
-// const USPS = [
-//   {
-//     title: "Accuracy",
-//     desc: "Precision engineering for microscopic tolerance and consistent output.",
-//     icon: CheckCircle2,
-//   },
-//   {
-//     title: "Scalable Configurations",
-//     desc: "Customizable power and bed sizes to match your production needs.",
-//     icon: Settings,
-//   },
-//   {
-//     title: "Service-Support",
-//     desc: "Nationwide network with 50+ engineers ensuring max uptime.",
-//     icon: ShieldCheck,
-//   },
-//   {
-//     title: "Cutting Capacities",
-//     desc: "Versatile handling of various metals and thicknesses.",
-//     icon: Zap,
-//   },
-// ];
-
-const SERVICE_SUPPORT = [
-  {
-    id: 1,
-    title: "Pre-Sales Support",
-    icon: CheckCircle2,
-    items: [
-      "Application consultation",
-      "Material compatibility guidance",
-      "Machine configuration recommendations",
-    ],
-  },
-  {
-    id: 2,
-    title: "Installation & Training",
-    icon: Settings,
-    items: [
-      "On-site installation support",
-      "Operator training programs",
-      "Software training & nesting guidance",
-    ],
-  },
-  {
-    id: 3,
-    title: "After-Sales Support",
-    icon: Users,
-    items: [
-      "Dedicated service team",
-      "Remote & on-site technical assistance",
-      "Spare parts availability",
-      "Preventive maintenance guidance",
-    ],
-  },
-  {
-    id: 4,
-    title: "Out-of-Warranty Support",
-    icon: ShieldCheck,
-    items: [
-      "On-demand service assistance",
-      "Component replacement & upgrades",
-      "AMC (Annual Maintenance Contract) options",
-    ],
-  },
-];
 
 // Counter Component
 const Counter = ({ value }: { value: string }) => {
@@ -192,54 +126,22 @@ const Section = ({
   </section>
 );
 
-// const SectionHeader = ({
-//   title,
-//   subtitle,
-//   center = true,
-//   light = false,
-// }: {
-//   title: string;
-//   subtitle?: string;
-//   center?: boolean;
-//   light?: boolean;
-// }) => (
-//   <div className={`mb-16 ${center ? "text-center" : "text-left"}`}>
-//     <h2
-//       className={`text-3xl md:text-5xl font-primary font-medium mb-6 leading-tight ${
-//         light ? "text-white" : "text-gray-900"
-//       }`}
-//     >
-//       {title}
-//     </h2>
-//     {subtitle && (
-//       <p
-//         className={`text-lg md:text-xl font-secondary max-w-3xl mx-auto leading-relaxed ${
-//           light ? "text-gray-300" : "text-gray-600"
-//         }`}
-//       >
-//         {subtitle}
-//       </p>
-//     )}
-//   </div>
-// );
-
 export default function GoogleAds() {
-    const [isFormOpen, setIsFormOpen] = useState(false);
-  
+  const [isFormOpen, setIsFormOpen] = useState(false);
+
   const openForm = () => setIsFormOpen(true);
   // const closeForm = () => setIsFormOpen(false);
 
   const handleOpenForm = () => setIsFormOpen(true);
   const handleCloseForm = () => setIsFormOpen(false);
 
-  // Smooth scroll to top on mount
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
   return (
     <div className="bg-white min-h-screen font-secondary">
-      <NavBar/>
+      <NavBar />
       {/* 1. HERO SECTION */}
       <section className="relative min-h-[90vh] flex items-center bg-gray-900 text-white overflow-hidden">
         {/* Background Image */}
@@ -250,14 +152,16 @@ export default function GoogleAds() {
             alt="Laser Machine Factory"
             className="w-full h-full object-cover opacity-50"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-black/50 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-black/20 to-transparent" />
         </div>
 
         <div className="container mx-auto px-6 relative z-10 pt-24 pb-12">
           <div className="max-w-4xl">
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-primary font-light leading-[1.1] mb-8 tracking-tight">
               Precision Sheet Laser <br />
-              <span className="text-[#f31524] font-medium">Cutting Machines</span>
+              <span className="text-[#f31524] font-medium">
+                Cutting Machines
+              </span>
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 mb-12 leading-relaxed font-light max-w-2xl">
               High-accuracy, high-productivity laser solutions engineered for
@@ -265,12 +169,10 @@ export default function GoogleAds() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a href="#products">
-              <button
-                className="inline-flex items-center justify-center gap-3 bg-[#f31524] text-white px-10 py-5 text-lg font-primary font-medium hover:bg-[#d91220] transition-colors duration-300 shadow-lg shadow-[#f31524]/20 group"
-              >
-                Explore Laser Cutting Machines
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
+                <button className="inline-flex items-center justify-center gap-3 bg-[#f31524] text-white px-10 py-5 text-lg font-primary font-medium hover:bg-[#d91220] transition-colors duration-300 shadow-lg shadow-[#f31524]/20 group">
+                  Explore Laser Cutting Machines
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </button>
               </a>
               <button
                 onClick={openForm}
@@ -303,127 +205,19 @@ export default function GoogleAds() {
         </div>
       </div>
 
+      {/* 5. MACHINE PORTFOLIO */}
+      <div id="products">
+        <ProductsGoogle onRequestQuote={handleOpenForm} />
+      </div>
+
+      {/* products 3 image  */}
+      <WorkflowCarousel steps={workflowSteps} />
+
+      <CoreSellingPoints />
+
       {/* Client Logos */}
       <ClientGoogle />
 
-     
-
-      {/* 5. MACHINE PORTFOLIO */}
-      <div id="products">
-          <ProductsGoogle onRequestQuote={handleOpenForm}/>
-      </div>
-
-            {/* products 3 image  */}
-      <section className="relative w-full">
-        <div className="grid grid-cols-1 md:grid-cols-3">
-          {workflowSteps.map((step, index) => (
-            <motion.div
-              key={step.id}
-              className="group relative min-h-[500px] md:min-h-[600px] lg:min-h-[700px] overflow-hidden"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: index * 0.1 + 0.1 }}
-              viewport={{ once: true }}
-            >
-              {/* Background Image */}
-              <motion.div
-                className="absolute inset-0 z-0 bg-cover bg-center"
-                style={{
-                  backgroundImage: `url("${step.bgImage}")`,
-                }}
-                whileHover={{ scale: 1.1 }}
-                transition={{ duration: 0.7 }}
-              />
-
-              {/* Gradient Overlays */}
-              <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/0 to-black/80" />
-              <motion.div
-                className={`absolute inset-0 bg-gradient-to-tr ${step.gradientFrom} via-transparent to-transparent`}
-                initial={{ opacity: 0 }}
-                whileHover={{ opacity: 1 }}
-                transition={{ duration: 0.7 }}
-              />
-
-              {/* Content */}
-              <div className="relative z-10 h-full flex flex-col justify-end p-8 md:p-10 lg:p-12">
-                <motion.div
-                  className="space-y-4 md:space-y-6"
-                  whileHover={{ y: -16 }}
-                  transition={{ duration: 0.5 }}
-                >
-
-
-                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-light text-white tracking-wide">
-                    {step.title}
-                  </h3>
-
-                  <p className="text-base md:text-lg lg:text-xl text-gray-300 font-light leading-relaxed max-w-sm">
-                    {step.description}
-                  </p>
-
-                  <div className="pt-2 overflow-hidden">
-                    <motion.div
-                      className={`h-px bg-gradient-to-r ${step.lineGradient}`}
-                      initial={{ width: "4rem" }}
-                      whileHover={{ width: "8rem" }}
-                      transition={{ duration: 0.7 }}
-                    />
-                  </div>
-                </motion.div>
-              </div>
-
-              {/* Border */}
-              {index < workflowSteps.length - 1 && (
-                <div className="absolute right-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-white/20 to-transparent hidden md:block" />
-              )}
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Connecting Flow Line (Desktop Only) */}
-        <div className="hidden md:block absolute top-1/2 left-0 right-0 -translate-y-1/2 pointer-events-none px-12">
-          <svg
-            className="w-full h-2"
-            viewBox="0 0 100 2"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <linearGradient
-                id="flowGradient"
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="0%"
-              >
-                <stop offset="0%" stopColor="#f31524" stopOpacity="0.6" />
-                <stop offset="50%" stopColor="#f31524" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="#f31524" stopOpacity="0.6" />
-              </linearGradient>
-            </defs>
-            <motion.line
-              x1="0"
-              y1="1"
-              x2="100"
-              y2="1"
-              stroke="url(#flowGradient)"
-              strokeWidth="0.5"
-              strokeDasharray="4,4"
-              opacity="0.4"
-              animate={{
-                strokeDashoffset: [0, 8],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-            />
-          </svg>
-        </div>
-      </section>
-
-      <CoreSellingPoints/>
-            
       {/* 6. WHY CHOOSE US */}
       <Section bg="bg-gray-50">
         <div className="container mx-auto px-6 flex flex-col lg:flex-row items-center gap-20">
@@ -439,10 +233,12 @@ export default function GoogleAds() {
             <div className="space-y-6">
               {[
                 {
-                  title: "Comprehensive range of sheet & tube laser cutting machines",
+                  title:
+                    "Comprehensive range of sheet & tube laser cutting machines",
                 },
                 {
-                  title: "Strong technical knowledge & application understanding",
+                  title:
+                    "Strong technical knowledge & application understanding",
                 },
                 {
                   title: "Reliable service ecosystem",
@@ -459,16 +255,16 @@ export default function GoogleAds() {
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex gap-5 bg-white p-6  border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+                  className="flex items-center justify-center gap-6 bg-white p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
                 >
-                  <div className="w-12 h-12 flex-shrink-0 bg-[#f31524]/10 flex items-center justify-center  mt-1">
+                  <div className="w-12 h-12 flex-shrink-0 bg-[#f31524]/10 flex items-center justify-center">
                     <CheckCircle2 className="w-6 h-6 text-[#f31524]" />
                   </div>
-                  <div>
-                    <h4 className="text-xl font-bold text-gray-900 mb-2 font-primary">
+
+                  <div className="flex-1">
+                    <h4 className="text-xl font-medium text-gray-900 font-primary leading-snug">
                       {item.title}
                     </h4>
-                    
                   </div>
                 </div>
               ))}
@@ -505,65 +301,13 @@ export default function GoogleAds() {
           </div>
         </div>
       </Section>
+      {/* faq section  */}
+      <FAQSection />
+
+      {/* services */}
 
       {/* 7. INSTALLATION & SERVICE (Key Features) */}
-      <Section className="bg-zinc-900 text-white border-t border-zinc-800">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-primary font-light mb-4 tracking-tight">
-              Comprehensive{" "}
-              <span className="font-medium text-[#f31524]">Service & Support</span>
-            </h2>
-            <p className="text-lg text-gray-400 max-w-3xl mx-auto">
-              From initial consultation to long-term maintenance, we're with you every step of the way.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SERVICE_SUPPORT.map((service) => {
-              const IconComponent = service.icon;
-              return (
-                <motion.div
-                  key={service.id}
-                  className="bg-zinc-800/50 border border-zinc-700 hover:border-[#f31524]/50 p-8 hover:bg-zinc-800/80 transition-all duration-300 hover:-translate-y-2 group"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: service.id * 0.1 }}
-                  viewport={{ once: true }}
-                  whileHover={{ borderColor: "#f31524" }}
-                >
-                  {/* Icon */}
-                  <div className="w-16 h-16 mx-auto bg-[#f31524]/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-[#f31524]/20 transition-all">
-                    <IconComponent className="w-8 h-8 text-[#f31524]" />
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-2xl font-bold mb-6 font-primary text-center text-white">
-                    {service.title}
-                  </h3>
-
-                  {/* Items */}
-                  <ul className="space-y-4">
-                    {service.items.map((item, idx) => (
-                      <motion.li
-                        key={idx}
-                        className="flex items-start gap-3 text-gray-300 text-sm leading-relaxed"
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.4, delay: (service.id * 0.1) + (idx * 0.05) }}
-                        viewport={{ once: true }}
-                      >
-                        <span className="w-1.5 h-1.5 bg-[#f31524] rounded-full flex-shrink-0 mt-2" />
-                        <span>{item}</span>
-                      </motion.li>
-                    ))}
-                  </ul>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </Section>
+      <Service />
 
       <Testimonials />
       {/* 9. FINAL CTA */}
@@ -633,7 +377,8 @@ export default function GoogleAds() {
           />
         )}
       </AnimatePresence>
+
+      <YTVideoGoogleAds />
     </div>
   );
 }
-
