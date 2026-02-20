@@ -1,45 +1,49 @@
 import { Suspense, lazy } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-// import Navbar from "./components/Navbar";
-// import Footer from "./components/Footer";
-import Navbar from './tempComponents/Navbar';
-import Footer from './tempComponents/Footer';
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import Chatbot from "./components/Chatbot";
 import LoadingSpinner from "./components/LoadingSpinner";
 
 // Lazy load pages
-// const Home = lazy(() => import("./pages/Home"));
-// const Producttemplate = lazy(() => import("./components/Producttemplate"));
-// const Blogtemplate = lazy(() => import("./components/Blogtemplate"));
-// const KnowledgeBase = lazy(() => import("./pages/Knowledge"));
-// const ProductListingPage = lazy(() => import("./components/ProductListingPage"));
-// const AwardsPage = lazy(() => import("./pages/Awards"));
-// const Careers = lazy(() => import("./pages/Careers"));
-// const Posts = lazy(() => import("./components/Posts"));
-// const About = lazy(() => import("./pages/About"));
-// const Milestone = lazy(() => import("./pages/Timeline"));
-// const LaserGurukul = lazy(() => import("./pages/LaserGurukul"));
-// const Contact = lazy(() => import("./pages/Contact"));
-// const Partners = lazy(() => import("./pages/Partners"));
-// const OurLeadership = lazy(() => import("./pages/OurLeadership"));
-// const TechSupport = lazy(() => import("./pages/TechSupport"));
-// const Software = lazy(() => import("./pages/Software"));
-// const FAQ = lazy(() => import("./pages/FAQ"));
-// const OutOfWarranty = lazy(() => import("./pages/OutOfWarranty"));
-// const TechnicalTraining = lazy(() => import("./pages/TechnicalTraining"));
-// const CustomerStories = lazy(() => import("./pages/CustomerStories"));
-// const CustomerStoriesTemplate = lazy(() => import("./pages/CustomerStoriesTemplate"));
+const Home = lazy(() => import("./pages/Home"));
+const Producttemplate = lazy(() => import("./components/Producttemplate"));
+const Blogtemplate = lazy(() => import("./components/Blogtemplate"));
+const KnowledgeBase = lazy(() => import("./pages/Knowledge"));
+const ProductListingPage = lazy(() => import("./components/ProductListingPage"));
+const AwardsPage = lazy(() => import("./pages/Awards"));
+const Careers = lazy(() => import("./pages/Careers"));
+const Posts = lazy(() => import("./components/Posts"));
+const About = lazy(() => import("./pages/About"));
+const Milestone = lazy(() => import("./pages/Timeline"));
+const LaserGurukul = lazy(() => import("./pages/LaserGurukul"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Partners = lazy(() => import("./pages/Partners"));
+const OurLeadership = lazy(() => import("./pages/OurLeadership"));
+const TechSupport = lazy(() => import("./pages/TechSupport"));
+const Software = lazy(() => import("./pages/Software"));
+const FAQ = lazy(() => import("./pages/FAQ"));
+const OutOfWarranty = lazy(() => import("./pages/OutOfWarranty"));
+const TechnicalTraining = lazy(() => import("./pages/TechnicalTraining"));
+const CustomerStories = lazy(() => import("./pages/CustomerStories"));
+const CustomerStoriesTemplate = lazy(() => import("./pages/CustomerStoriesTemplate"));
 
 const GoogleAds = lazy(() => import("./tempComponents/GoogleAds"));
 const GoogleAdsOld = lazy(() => import("./pages/GoogleAds"));
 
-function App() {
+function AppContent() {
+  const location = useLocation();
+  
+  // Routes where navbar should be hidden
+  const noNavbarRoutes = ["/google-ads"];
+  const shouldShowNavbar = !noNavbarRoutes.includes(location.pathname);
+
   return (
-    <BrowserRouter>
-      <Navbar />
+    <>
+      {shouldShowNavbar && <Navbar />}
       <Suspense fallback={<LoadingSpinner />}>
         <Routes>
-          {/* <Route path="/" element={<Home />} />
+          <Route path="/" element={<Home />} />
           <Route path="/product/:id" element={<Producttemplate />} />
           <Route path="/blog/:id" element={<Blogtemplate />} />
           <Route path="/laser-university" element={<KnowledgeBase />} />
@@ -60,15 +64,22 @@ function App() {
           <Route path="/services/faqs" element={<FAQ />} />
           <Route path="/services/out-of-warranty" element={<OutOfWarranty />} />
           <Route path="/services/technical-training" element={<TechnicalTraining />} />
-          <Route path="/customer-stories" element={<CustomerStories />} /> */}
-          {/* <Route path="/customer-stories/:slug" element={<CustomerStoriesTemplate />} /> */}
-          <Route path="/" element={<GoogleAds />} />
+          <Route path="/customer-stories" element={<CustomerStories />} /> 
+          <Route path="/customer-stories/:slug" element={<CustomerStoriesTemplate />} />
           <Route path="/google-ads-new" element={<GoogleAds />} />
-          <Route path="/google-ads-old" element={<GoogleAdsOld />} />
+          <Route path="/google-ads" element={<GoogleAdsOld />} />
         </Routes>
       </Suspense>
       <Chatbot />
       <Footer />
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
     </BrowserRouter>
   );
 }

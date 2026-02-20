@@ -6,7 +6,6 @@ import {
   ShieldCheck,
   Users,
   Zap,
-  Award,
   Globe2,
   Wrench,
 } from "lucide-react";
@@ -16,7 +15,7 @@ import Testimonials from "../components/TestimonialGoogleAds";
 import ClientGoogle from "../components/ClientLogoGoogleAds";
 import FormGoogleAds from "../components/FormGoogleAds";
 import ProductsGoogle from "../components/ProductsGoogle";
-
+import CoreSellingPoints from "../components/CoreSellingPoints";
 
 const METRICS = [
   { id: 1, label: "Machine Installations", value: "6500+", icon: Settings },
@@ -30,24 +29,6 @@ const BENEFITS = [
   "Customized Machine Configuration",
   "Installation & Ongoing Support",
 ];
-
-// const MACHINE_CATEGORIES = [
-//   {
-//     subtitle: "SHEET METAL",
-//     title: "2D Laser Cutting",
-//     desc: "High-precision cutting for flat sheet metal with superior edge quality and minimal material waste.",
-//   },
-//   {
-//     subtitle: "TUBE & PIPE",
-//     title: "3D Tube Cutting",
-//     desc: "Advanced tube and pipe processing with complex angle cuts and precise measurements.",
-//   },
-//   {
-//     subtitle: "HYBRID SYSTEMS",
-//     title: "Combined Solutions",
-//     desc: "Integrated systems for both sheet and tube processing in a single automated workflow.",
-//   },
-// ];
 
 const workflowSteps = [
   
@@ -157,13 +138,15 @@ const Section = ({
   children,
   id = "",
   bg = "bg-white",
+  ref,
 }: {
   className?: string;
   children: React.ReactNode;
   id?: string;
   bg?: string;
+  ref?: React.RefObject<HTMLDivElement>;
 }) => (
-  <section id={id} className={`py-20 md:py-28 ${bg} ${className}`}>
+  <section ref={ref} id={id} className={`py-20 md:py-28 ${bg} ${className}`}>
     {children}
   </section>
 );
@@ -200,13 +183,10 @@ const SectionHeader = ({
 );
 
 export default function GoogleAds() {
-  // const navigate = useNavigate();
-  const [isFormOpen, setIsFormOpen] = useState(false);
-
-  // Redirect to contact page
-  // const handleContactRedirect = () => {
-  //   navigate("/contact");
-  // };
+    const [isFormOpen, setIsFormOpen] = useState(false);
+  
+  const openForm = () => setIsFormOpen(true);
+  const closeForm = () => setIsFormOpen(false);
 
   const handleOpenForm = () => setIsFormOpen(true);
   const handleCloseForm = () => setIsFormOpen(false);
@@ -240,26 +220,27 @@ export default function GoogleAds() {
               High-accuracy, high-productivity laser solutions engineered for
               modern industrial metal fabrication.
             </p>
-            <div className="flex flex-col sm:flex-row gap-5">
+            <div className="flex flex-col sm:flex-row gap-4">
+              <a href="#products">
               <button
-                onClick={handleOpenForm}
-                className="bg-whiteBgButtonBg  hover:bg-whiteBgButtonBg text-white px-10 py-5 font-semibold text-lg transition-all flex items-center justify-center gap-3 group shadow-lg shadow-[#f31524]/20"
+                className="inline-flex items-center justify-center gap-3 bg-[#f31524] text-white px-10 py-5 text-lg font-primary font-medium hover:bg-[#d91220] transition-colors duration-300 shadow-lg shadow-[#f31524]/20 group"
               >
-                Request a Demo
+                Explore Laser Cutting Machines
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </button>
+              </a>
               <button
-                onClick={handleOpenForm}
-                className="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-10 py-5 font-semibold text-lg transition-all flex items-center justify-center gap-3 backdrop-blur-sm"
+                onClick={openForm}
+                className="inline-flex items-center justify-center gap-3 text-white px-10 py-5 text-lg font-primary font-medium border border-white/20 bg-white/5 hover:bg-white/10 transition-all duration-300 backdrop-blur-sm"
               >
-                Get a Quote
+                Talk to an Expert
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. CAPABILITY HIGHLIGHTS (Metrics & Trust) */}
+      {/*  CAPABILITY HIGHLIGHTS (Metrics & Trust) */}
       <div className="relative z-20 -mt-20 container mx-auto px-6">
         {/* Metrics Grid */}
         <div className="bg-white shadow-2xl rounded-sm grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-gray-100 border border-gray-100">
@@ -268,13 +249,10 @@ export default function GoogleAds() {
               key={m.id}
               className="p-8 md:p-10 text-center bg-white group hover:bg-gray-50 transition-colors"
             >
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#f31524]/10 mb-6 group-hover:scale-110 transition-transform duration-300">
-                <m.icon className="w-8 h-8 text-[#f31524]" />
-              </div>
-              <h3 className="text-3xl md:text-4xl font-medium text-gray-900 mb-2 font-primary tracking-tight">
+              <h3 className="text-3xl md:text-6xl font-medium text-red-600 mb-2 font-primary tracking-tight">
                 <Counter value={m.value} />
               </h3>
-              <p className="text-sm md:text-base text-gray-500 uppercase tracking-wider font-medium">
+              <p className="text-md md:text-base text-gray-500 uppercase tracking-wider font-medium">
                 {m.label}
               </p>
             </div>
@@ -282,80 +260,17 @@ export default function GoogleAds() {
         </div>
       </div>
 
-      {/* Trust & Assurance Indicators - Explicit Section */}
-      <Section className="pt-0 pb-20 ">
-        <div className="container mx-auto px-6">
-          <div className="max-w-6xl mx-auto border-t border-b border-gray-200 py-12">
-            <div className="grid md:grid-cols-3 gap-8 text-center md:text-left items-center">
-              <div className="flex items-center gap-4 justify-center md:justify-start">
-                <Award className="w-12 h-12 text-yellow-500 flex-shrink-0" />
-                <div>
-                  <h4 className="font-medium text-gray-900 text-lg">
-                    ISO 9001:2015 Certified
-                  </h4>
-                  <p className="text-sm text-gray-500">
-                    Credible quality assurance
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4 justify-center md:justify-start">
-                <Globe2 className="w-12 h-12 text-blue-500 flex-shrink-0" />
-                <div>
-                  <h4 className="font-bold text-gray-900 text-lg">
-                    Global Standards
-                  </h4>
-                  <p className="text-sm text-gray-500">
-                    European safety compliance
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4 justify-center md:justify-start">
-                <ShieldCheck className="w-12 h-12 text-green-500 flex-shrink-0" />
-                <div>
-                  <h4 className="font-bold text-gray-900 text-lg">
-                    Nationwide Network
-                  </h4>
-                  <p className="text-sm text-gray-500">
-                    Fast service across India
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Section>
-
       {/* Client Logos */}
       <ClientGoogle />
 
-      {/* 3. PRODUCT USPs */}
-      <Section>
-        <div className="container mx-auto px-6 -mt-4">
-          <SectionHeader
-            title="Why Our Laser Solutions Stand Out"
-            subtitle="Engineered for performance, stability, and long-term reliability."
-          />
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {USPS.map((item, idx) => (
-              <div
-                key={idx}
-                className="p-8 bg-white border border-gray-300 hover:border-[#f31524]/30 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group "
-              >
-                <div className="w-14 h-14 bg-gray-50 flex items-center justify-center shadow-sm mb-6 group-hover:bg-[#f31524] transition-colors">
-                  <item.icon className="w-7 h-7 text-[#f31524] group-hover:text-white transition-colors" />
-                </div>
-                <h3 className="text-xl font-bold mb-3 text-gray-900 font-primary">
-                  {item.title}
-                </h3>
-                <p className="text-gray-600 leading-relaxed text-sm">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Section>
+     
 
+      {/* 5. MACHINE PORTFOLIO */}
+      <div id="products">
+          <ProductsGoogle onRequestQuote={handleOpenForm}/>
+      </div>
+
+            {/* products 3 image  */}
       <section className="relative w-full">
         <div className="grid grid-cols-1 md:grid-cols-3">
           {workflowSteps.map((step, index) => (
@@ -464,9 +379,7 @@ export default function GoogleAds() {
         </div>
       </section>
 
-      {/* 5. MACHINE PORTFOLIO */}
-      <ProductsGoogle onRequestQuote={handleOpenForm}/>
-
+      <CoreSellingPoints/>
             
       {/* 6. WHY CHOOSE US */}
       <Section bg="bg-gray-50">

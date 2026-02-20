@@ -13,7 +13,7 @@ import Testimonials from "../components/TestimonialGoogleAds";
 // import ProductsGoogle from "../components/ProductsGoogle";
 import Banner from "../../public/Banner.jpg"
 import FormGoogleAds from "../components/FormGoogleAds";
-import CoreSellingPoints from "./CoreSellingPoints";
+import CoreSellingPoints from "../components/CoreSellingPoints";
 import IndustryApplications from "./IndustryApplications";
 import PainPoints from "./PainPoints";
 import ServiceSupport from "./ServiceSupport";

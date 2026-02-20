@@ -2,18 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  Layers,
-  Settings,
-  Target,
-  Cpu,
-  Shield,
-  Zap,
-  Headphones,
-} from "lucide-react";
 
-const LOGO_URL =
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5i0V_mhVdfocR5N-XT34sgyNKQDkS8HwFQg&s";
 
 /* ─── Data ─────────────────────────────────────────────── */
 const POINTS = [
@@ -23,7 +12,6 @@ const POINTS = [
     front: "Wide Material Compatibility",
     back:
       "Capable of cutting Mild Steel, Stainless Steel, Aluminum, Brass, Copper and other industrial metals with consistent precision across varied thickness ranges.",
-    Icon: Layers,
   },
   {
     num: "02",
@@ -31,7 +19,6 @@ const POINTS = [
     front: "Multiple Bed Sizes & Power Options",
     back:
       "Available in various bed sizes and power configurations suitable for small workshops to large-scale industrial production.",
-    Icon: Settings,
   },
   {
     num: "03",
@@ -39,7 +26,6 @@ const POINTS = [
     front: "First-Time-Right Cutting",
     back:
       "Engineered for high repeatability and superior edge quality, reducing secondary processing and minimizing material wastage.",
-    Icon: Target,
   },
   {
     num: "04",
@@ -47,7 +33,6 @@ const POINTS = [
     front: "Smart & Automated Operations",
     back:
       "Features such as auto-focus cutting heads, exchange tables, nesting software integration, and automation-ready configurations to boost productivity.",
-    Icon: Cpu,
   },
   {
     num: "05",
@@ -55,7 +40,6 @@ const POINTS = [
     front: "Built for Heavy-Duty Performance",
     back:
       "Rigid machine structure designed for vibration control, long-term durability, and stable high-speed cutting operations.",
-    Icon: Shield,
   },
   {
     num: "06",
@@ -63,16 +47,7 @@ const POINTS = [
     front: "Optimized Operating Costs",
     back:
       "Fiber laser technology ensures lower power consumption, reduced maintenance needs, and improved ROI over time.",
-    Icon: Zap,
-  },
-  {
-    num: "07",
-    subtitle: "Reliable After-Sales Support",
-    front: "Strong Service Backbone",
-    back:
-      "Dedicated service engineers, technical assistance, spare parts support, and structured training programs ensure minimal downtime.",
-    Icon: Headphones,
-  },
+  }
 ] as const;
 
 /* ─── Animation Factory ───────────────────────────────── */
@@ -137,12 +112,6 @@ export default function CoreSellingPoints() {
           <FlipCard {...entrance(0.08)} spanClass="" p={POINTS[3]} />
           <FlipCard {...entrance(0.14)} spanClass="" p={POINTS[4]} />
           <FlipCard {...entrance(0.2)} spanClass="lg:col-span-2" p={POINTS[5]} />
-          <FlipCard
-            {...entrance(0.16)}
-            spanClass="sm:col-span-2 lg:col-span-3"
-            p={POINTS[6]}
-          />
-          <LogoCard {...entrance(0.22)} />
         </div>
       </div>
     </section>
@@ -165,7 +134,7 @@ function FlipCard({
   spanClass,
   p,
 }: FlipCardProps) {
-  const { Icon, num, subtitle, front, back } = p;
+  const {  num, subtitle, front, back } = p;
   const [flipped, setFlipped] = useState(false);
 
   return (
@@ -197,9 +166,6 @@ function FlipCard({
             <span className="text-md tracking-widest text-gray-200">
               {num}
             </span>
-            <div className="w-11 h-11 flex items-center justify-center bg-[#f5f5f5]">
-              <Icon className="w-5 h-5 text-[#f31524]" strokeWidth={1.5} />
-            </div>
           </div>
 
           <div className="flex flex-col gap-2 mt-6">
@@ -214,9 +180,6 @@ function FlipCard({
 
         {/* BACK */}
         <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] flex flex-col p-6 sm:p-7 bg-[#0c0c0c] border-t-2 border-t-[#f31524] shadow-[0_2px_16px_rgba(0,0,0,0.12)]">
-          <div className="w-10 h-10 flex items-center justify-center bg-[#f31524]/10">
-            <Icon className="w-5 h-5 text-[#f31524]" strokeWidth={1.5} />
-          </div>
 
           {/* SCROLLABLE CONTENT */}
           <div className="flex flex-col gap-3 flex-1 mt-5 overflow-y-auto pr-1">
@@ -238,34 +201,3 @@ function FlipCard({
   );
 }
 
-/* ─────────────────────────────────────────────────────────
-   LOGO CARD
-───────────────────────────────────────────────────────── */
-interface LogoCardProps extends ReturnType<typeof entrance> {}
-
-function LogoCard({
-  initial,
-  whileInView,
-  viewport,
-  transition,
-}: LogoCardProps) {
-  if (!LOGO_URL) return null;
-
-  return (
-    <motion.div
-      initial={initial}
-      whileInView={whileInView}
-      viewport={viewport}
-      transition={transition}
-      className="sm:col-span-2 lg:col-span-1 relative overflow-hidden min-h-[240px] sm:min-h-[260px] lg:min-h-[280px] bg-white shadow-[0_2px_16px_rgba(0,0,0,0.06)] flex items-center justify-center"
-    >
-      <img
-        src={LOGO_URL}
-        alt="Company logo"
-        className="max-w-[160px] max-h-[80px] w-auto h-auto object-contain"
-        loading="lazy"
-        decoding="async"
-      />
-    </motion.div>
-  );
-}
