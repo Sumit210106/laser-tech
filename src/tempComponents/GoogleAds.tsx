@@ -11,7 +11,7 @@ import { useInView, animate, AnimatePresence } from "framer-motion";
 import Testimonials from "../googleAdsComponents/TestimonialGoogleAds";
 // import ClientGoogle from "../components/ClientLogoGoogleAds";
 // import ProductsGoogle from "../components/ProductsGoogle";
-import Banner from "../../public/Banner.jpg"
+import Banner from "../../public/BannerGoogle.png"
 import FormGoogleAds from "../googleAdsComponents/FormGoogleAds";
 import CoreSellingPoints from "../googleAdsComponents/CoreSellingPointsGoogleAds";
 import IndustryApplications from "./IndustryApplications";
