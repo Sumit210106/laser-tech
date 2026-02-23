@@ -34,9 +34,10 @@ const GoogleAdsOld = lazy(() => import("./pages/GoogleAds"));
 function AppContent() {
   const location = useLocation();
   
-  // Routes where navbar should be hidden
-  const noNavbarRoutes = ["/google-ads"];
-  const shouldShowNavbar = !noNavbarRoutes.includes(location.pathname);
+  // Routes where navbar and footer should be hidden
+  const noNavbarFooterRoutes = ["/google-ads"];
+  const shouldShowNavbar = !noNavbarFooterRoutes.includes(location.pathname);
+  const shouldShowFooter = !noNavbarFooterRoutes.includes(location.pathname);
 
   return (
     <>
@@ -71,7 +72,7 @@ function AppContent() {
         </Routes>
       </Suspense>
       <Chatbot />
-      <Footer />
+      {shouldShowFooter && <Footer />}
     </>
   );
 }

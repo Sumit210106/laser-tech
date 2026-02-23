@@ -158,8 +158,9 @@ const Testimonials: React.FC = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-light text-gray-900 mb-4 tracking-wide bg-transparent">
-            What Our Clients Say
+          <h2 className="text-4xl md:text-5xl font-primary font-medium mb-8 text-gray-900 leading-tight">
+            What Our 
+            <span className="text-[#f31524]"> Clients Say</span>
           </h2>
           <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto font-light leading-relaxed bg-transparent">
             Trusted by industry leaders across the manufacturing sector

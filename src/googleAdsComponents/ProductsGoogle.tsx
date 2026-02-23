@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, CheckCircle2, Layers, Box, Zap, ExternalLink, ChevronDown } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Layers, Box, Zap,
+    ChevronDown } from 'lucide-react';
 
 interface Product {
   id: string;
@@ -219,15 +220,11 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-3xl md:text-5xl font-primary font-medium mb-6 leading-tight text-gray-900"
-          >
-            Our Product Range
-          </motion.h2>
+          <h2 className="text-4xl md:text-5xl font-primary font-medium mb-8 text-gray-900 leading-tight">
+            Our
+            <span className="text-[#f31524]"> Product </span>
+            Range
+          </h2>
         </div>
 
         {/* Category Navigation */}
@@ -238,7 +235,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
               {/* Dropdown Trigger Button */}
               <motion.button
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="w-full px-6 py-4 bg-white border-2 border-[#f31524] text-gray-900 font-semibold rounded-lg flex items-center justify-between hover:shadow-lg transition-all duration-300"
+                className="w-full px-6 py-4 bg-white border-2 border-[#f31524] text-gray-900 font-medium  flex items-center justify-between hover:shadow-lg transition-all duration-300"
               >
                 <span className="flex items-center gap-3">
                   {categories.find(cat => cat.id === activeCategory)?.icon}
@@ -273,7 +270,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                           setFlippedCard(null);
                           setIsDropdownOpen(false);
                         }}
-                        className={`w-full px-6 py-4 flex bg-white border items-center gap-3 font-semibold transition-all duration-200 border-b border-gray-100 last:border-b-0 ${
+                        className={`w-full px-6 py-4 flex bg-white border items-center gap-3 font-mdeium transition-all duration-200 border-b border-gray-100 last:border-b-0 ${
                           activeCategory === category.id
                             ? 'bg-[#f31524]/10 text-[#f31524]'
                             : 'text-gray-700 hover:bg-gray-50'
@@ -311,7 +308,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                   setActiveCategory(category.id);
                   setFlippedCard(null);
                 }}
-                className={`group relative px-8 py-4 font-semibold transition-all duration-300 border-2 flex items-center justify-center gap-3 overflow-hidden ${
+                className={`group relative px-8 py-4 font-medium transition-all duration-300 border-2 flex items-center justify-center gap-3 overflow-hidden ${
                   activeCategory === category.id
                     ? 'bg-[#f31524] text-white border-[#f31524] shadow-lg shadow-[#f31524]/20'
                     : 'bg-white text-gray-700 border-gray-200 hover:border-[#f31524] hover:shadow-md'
@@ -374,7 +371,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                     {/* Content */}
                     <div className="p-6 flex flex-col h-[calc(100%-14rem)]">
                       <div className="flex-1">
-                        <h3 className="text-xl font-primary font-bold mb-2 text-gray-900 leading-tight group-hover:text-[#f31524] transition-colors">
+                        <h3 className="text-xl font-primary font-medium mb-2 text-gray-900 leading-tight group-hover:text-[#f31524] transition-colors">
                           {product.name}
                         </h3>
                         
@@ -410,14 +407,14 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                     <div className="h-full overflow-y-auto p-6">
                       {/* Header */}
                       <div className="mb-5 pb-4 border-b-2 border-[#f31524]">
-                        <h3 className="text-lg font-primary font-bold text-gray-900 leading-tight">
+                        <h3 className="text-lg font-primary font-medium text-gray-900 leading-tight">
                           {product.name}
                         </h3>
                       </div>
                       
                       {/* Specifications */}
                       <div className="mb-5">
-                        <h4 className="text-xs font-bold text-[#f31524] mb-3 uppercase tracking-wider flex items-center gap-2">
+                        <h4 className="text-xs font-medium text-[#f31524] mb-3 uppercase tracking-wider flex items-center gap-2">
                           <span className="w-1 h-4 bg-[#f31524]" />
                           Specifications
                         </h4>
@@ -433,7 +430,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
 
                       {/* Benefits */}
                       <div className="mb-5">
-                        <h4 className="text-xs font-bold text-[#f31524] mb-3 uppercase tracking-wider flex items-center gap-2">
+                        <h4 className="text-xs font-medium text-[#f31524] mb-3 uppercase tracking-wider flex items-center gap-2">
                           <span className="w-1 h-4 bg-[#f31524]" />
                           Benefits
                         </h4>
@@ -448,27 +445,14 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
                       </div>
 
                       {/* Action Buttons */}
-                      <div className="space-y-2 pt-4 border-t border-gray-200">
+                      <div className="space-y-2  border-t pt-10 border-gray-200">
                         <button
                           onClick={handleGetQuote}
-                          className="w-full px-4 py-3 bg-[#f31524] text-white font-semibold hover:bg-[#f31524]/90 transition-all text-sm flex items-center justify-center gap-2 group shadow-md hover:shadow-lg"
+                          className="w-full px-4 py-3 bg-[#f31524] text-white font-medium hover:bg-[#f31524]/90 transition-all text-sm flex items-center justify-center gap-2 group shadow-md hover:shadow-lg"
                         >
                           Get Quote
                           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </button>
-                        
-                        {product.contentLink && (
-                          <a
-                            href={product.contentLink}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="w-full px-4 py-2.5 border-2 border-gray-200 text-gray-700 font-medium hover:border-[#f31524] hover:text-[#f31524] transition-colors text-sm flex items-center justify-center gap-2"
-                          >
-                            View Full Details
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        )}
                       </div>
                     </div>
                   </div>
@@ -484,14 +468,14 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mt-20 pt-16 border-t border-gray-200"
+          className="text-center  pt-12  "
         >
           <p className="text-gray-600 mb-6 text-lg font-secondary">
             Can't find what you're looking for?
           </p>
           <button
             onClick={onRequestQuote}
-            className="px-10 py-4 bg-[#f31524] text-white font-semibold hover:bg-[#f31524]/90 transition-all shadow-lg hover:shadow-xl inline-flex items-center gap-3 group"
+            className="px-10 py-4 bg-[#f31524] text-white font-medium hover:bg-[#f31524]/90 transition-all shadow-lg hover:shadow-xl inline-flex items-center gap-3 group"
           >
             Request Custom Configuration
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
