@@ -96,7 +96,26 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
         ],
         contentLink: 'https://www.lasertechnologies.co.in/product/7319aeb3-063d-4b4c-97ae-2e57978a8c93',
         imageLink: 'https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/products/sheet_cutting/gx%20series/GX%20Series%201.jpg'
-      }
+      },
+      {
+  id: 'gh-series',
+  name: 'GH Series Fiber Laser Cutting Machine',
+  shortDesc: 'Flagship high-power sheet fiber laser cutting machine for high-volume production',
+  specs: [
+    'Laser power range: 3kW–60kW',
+    'Cutting areas: 3100×1550mm / 4100×2050mm / 6200×2550mm',
+    'Max linkage speed: 200m/min',
+    'Maximum acceleration up to 4G'
+  ],
+  benefits: [
+    'Ultra-high dynamic performance for faster cutting cycles',
+    'Intelligent path optimization with smart vibration control',
+    'Designed specifically for high-power thick sheet cutting',
+    'Supports automation integration and AR contour recognition'
+  ],
+  contentLink: 'https://www.lasertechnologies.co.in/product/61b5d0ed-ebb5-421a-a9f9-dab78bac60da',
+  imageLink: 'https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/products/sheet_cutting/gh%20series/GH%20Series%201.jpg'
+}
     ],
     '3d-sheet': [
       {
@@ -138,7 +157,26 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = ({ onRequestQu
         ],
         contentLink: 'https://www.lasertechnologies.co.in/product/585ba846-8dde-46d9-8184-7946111389df',
         imageLink: "https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/products/sheet_cutting/t2/T2%201.jpg"
-      }
+      },
+      {
+  id: 'tx3r',
+  name: 'TX3R Heavy-Duty Tube Laser Cutting Machine',
+  shortDesc: 'Professional heavy-duty tube laser cutter with multi-chuck zero tailing technology',
+  specs: [
+    'Laser power: 6kW–20kW',
+    'Round tube capacity: Φ40–Φ350mm',
+    'Square tube capacity: 40×40–350×350mm',
+    'Positioning accuracy: ±0.05mm/m'
+  ],
+  benefits: [
+    'Zero tailing cutting reduces material waste',
+    'Bevel cutting up to 45° expands fabrication capability',
+    'Heavy-duty lathe bed for large and heavy tubes',
+    'Automatic loading/unloading improves safety and productivity'
+  ],
+  contentLink: 'https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/products/sheet_cutting/tx3r/TX3R%201.jpg',
+  imageLink: 'https://www.lasertechnologies.co.in/product/ab6e0f76-ad63-4a21-a6e7-950d4f46207c'
+}
     ],
     'combined': [
       {

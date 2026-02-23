@@ -55,17 +55,19 @@ export default function FAQDecisionSupport() {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <section className="bg-white pt-12 md:pt-20">
+    <section className="bg-white pt-12 md:pt-20 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
+
+        {/* Sticky Header */}
         <motion.div
-          className="relative text-center mb-16 lg:mb-20 bg-transparent"
+          className="relative text-center mb-16 lg:mb-20 bg-white sticky top-0 z-20 py-4"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
           {/* Blur Background */}
-          <div className="absolute inset-0 opacity-5 bg-white">
+          <div className="absolute inset-0 opacity-5 pointer-events-none">
             <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#f31524] filter blur-3xl"></div>
             <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-gray-900 filter blur-3xl"></div>
             <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-[#f31524]/60 filter blur-3xl"></div>
@@ -73,18 +75,18 @@ export default function FAQDecisionSupport() {
 
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="relative z-10 inline-flex items-center justify-center gap-3 sm:gap-4 bg-transparent hover:bg-transparent transition-opacity duration-300"
+            className="relative z-10 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 bg-transparent hover:bg-transparent transition-opacity duration-300 w-full"
           >
-            <h2 className="text-4xl md:text-5xl font-primary font-medium text-gray-900 leading-tight whitespace-nowrap">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-primary font-medium text-gray-900 leading-tight">
               Frequently
               <span className="text-[#f31524]"> Asked Questions</span>
             </h2>
             <motion.div
               animate={{ rotate: isExpanded ? 180 : 0 }}
               transition={{ duration: 0.3 }}
-              className="flex-shrink-0 pt-4"
+              className="flex-shrink-0 pt-1 sm:pt-4"
             >
-              <ChevronDown className="w-8 h-8 lg:w-10 lg:h-10 text-[#f31524]" />
+              <ChevronDown className="w-7 h-7 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-[#f31524]" />
             </motion.div>
           </button>
         </motion.div>
@@ -105,14 +107,13 @@ export default function FAQDecisionSupport() {
                 return (
                   <div
                     key={index}
-                    className="border-b border-neutral-200 last:border-b-0 "
+                    className="border-b border-neutral-200 last:border-b-0"
                   >
                     <button
                       onClick={() => setOpenIndex(isOpen ? null : index)}
-                      className="w-full flex items-center justify-between px-6 sm:px-10 py-6 sm:py-8 text-left bg-gray-50
-                       hover:bg-neutral-50 transition-colors duration-300"
+                      className="w-full flex items-center justify-between px-6 sm:px-10 py-6 sm:py-8 text-left bg-gray-50 hover:bg-neutral-50 transition-colors duration-300"
                     >
-                      <span className="text-lg sm:text-xl font-medium text-[#0f172a] leading-snug ">
+                      <span className="text-base sm:text-lg md:text-xl font-medium text-[#0f172a] leading-snug pr-4">
                         {item.q}
                       </span>
 
@@ -120,7 +121,7 @@ export default function FAQDecisionSupport() {
                         className={`w-5 h-5 flex-shrink-0 transition-transform duration-300 ${
                           isOpen
                             ? "rotate-180 text-[#f31524]"
-                            : "text-neutral-400 "
+                            : "text-neutral-400"
                         }`}
                       />
                     </button>
@@ -136,7 +137,7 @@ export default function FAQDecisionSupport() {
                         >
                           <div className="px-6 sm:px-10 pb-6 sm:pb-10">
                             <div className="pl-4 sm:pl-6 mt-4 border-l-2 border-[#f31524]/20">
-                              <p className="text-neutral-600 leading-[1.9] text-base sm:text-md font-medium">
+                              <p className="text-neutral-600 leading-[1.9] text-sm sm:text-base font-medium">
                                 {item.a}
                               </p>
                             </div>

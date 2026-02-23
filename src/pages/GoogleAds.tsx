@@ -20,7 +20,8 @@ import Service from "../googleAdsComponents/ServiceGoogleAds";
 import YTVideoGoogleAds from "../googleAdsComponents/YTVideoGoogleAds";
 import BannerGoogleAds from "../googleAdsComponents/BannerGoogleAds";
 import WhyChooseUs from "../googleAdsComponents/WhyChooseUsGoogleAds";
-import NavBar from "../googleAdsComponents/NavbarGoogleAds";
+// import NavBar from "../googleAdsComponents/NavbarGoogleAds";
+import NavBar from '../googleAdsComponents/HeaderGoogleAds'
 import Footer from "../googleAdsComponents/FooterGoogleAds";
 
 // import WorkflowCarousel from "../googleAdsComponents/WorkflowCarouselGoogleAds";
@@ -171,6 +172,8 @@ export default function GoogleAds() {
         </div>
       </div>
 
+      <CoreSellingPoints />
+
       {/* 5. MACHINE PORTFOLIO */}
       <div id="products">
         <ProductsGoogle onRequestQuote={handleOpenForm} />
@@ -179,7 +182,7 @@ export default function GoogleAds() {
       {/* products 3 image  */}
       {/* <WorkflowCarousel steps={workflowSteps} /> */}
 
-      <CoreSellingPoints />
+      
 
       {/* Client Logos */}
       <ClientGoogle />

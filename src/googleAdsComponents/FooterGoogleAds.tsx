@@ -97,9 +97,9 @@ const Footer = () => {
               <img
                 src={GPTW_LOGO}
                 alt="Great Place to Work Certified"
-                width="60"
-                height="56"
-                className="h-12 w-auto object-contain"
+                width="80"
+                height="20"
+                className="h-28 w-auto object-contain"
               />
             </div>
 

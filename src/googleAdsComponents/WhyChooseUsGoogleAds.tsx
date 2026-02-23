@@ -83,12 +83,12 @@ const WhyChooseUs = ({ onOpenForm }: WhyChooseUsProps) => {
               />
             </div>
             <div className="p-6">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">
+              <h3 className="text-2xl font-medium text-gray-900 mb-6">
                 Get the Right Laser Cutting Machine for Your Business
               </h3>
               {/* Text and Button Below Image */}
-              <div className="flex flex-col items-center justify-center text-center gap-4">
-                <p className="text-gray-700 text-base md:text-lg font-light">
+              <div className="flex flex-col items-left justify-left text-left gap-4">
+                <p className="text-gray-700 text-base md:text-lg font-medium">
                   Talk to our experts and find the best-fit solution for your application.
                 </p>
                 <button

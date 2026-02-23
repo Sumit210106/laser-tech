@@ -106,7 +106,7 @@ const Clients: React.FC = () => {
   }
 
   return (
-    <section className="relative py-16 lg:py-24 bg-white overflow-hidden" aria-label="Our Clients">
+    <section className="relative py-16 bg-white overflow-hidden" aria-label="Our Clients">
       <div className="absolute inset-0 opacity-5 bg-white">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#f31524] filter blur-3xl"></div>
         <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-gray-900 filter blur-3xl"></div>

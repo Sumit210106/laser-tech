@@ -49,9 +49,9 @@ const BannerGoogleAds = ({ bannerImage, onOpenForm }: BannerGoogleAdsProps) => {
       </div>
 
       <div className="container mx-auto px-6 relative z-10 pt-24 pb-12">
-        <div className="max-w-4xl">
+        <div className="max-w-5xl">
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-primary font-light leading-[1.1] mb-8 tracking-tight">
-            Industrial Laser Cutting Solutions Built for <br />
+            Industrial Laser Cutting Solutions Built for <span/>
             <DynamicText />
           </h1>
           <p className="text-xl md:text-2xl text-gray-300 mb-12 leading-relaxed font-light max-w-2xl">
