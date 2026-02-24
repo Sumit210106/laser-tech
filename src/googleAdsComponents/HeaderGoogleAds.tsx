@@ -5,7 +5,7 @@ const LOGO_URL =
 
 export default function Navbar() {
   return (
-    <header className="w-full font-sans">
+    <header className="w-full">
 
       {/* Top Red Strip — Info Pointers */}
       <div className="bg-red-600">
@@ -35,7 +35,7 @@ export default function Navbar() {
       </div>
 
       {/* Main White Bar — Logo Only */}
-      <nav className="bg-white border-b-2 border-black">
+      <nav className="bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center h-16 sm:h-18 lg:h-20">
             <a href="#" className="flex items-center flex-shrink-0">
