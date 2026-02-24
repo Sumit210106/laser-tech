@@ -1,8 +1,18 @@
-import { useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { CheckCircle, Phone, ArrowLeft, Tag, Layers, Clock, Mail, Shield } from 'lucide-react';
-import Navbar from './HeaderGoogleAds';
+import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import {
+  CheckCircle,
+  Phone,
+  ArrowLeft,
+  Tag,
+  Layers,
+  Clock,
+  Mail,
+  Shield,
+} from "lucide-react";
+import Navbar from "./HeaderGoogleAds";
+import ProductsGoogle from "./ThankyouProduct";
 
 interface ThankYouState {
   name?: string;
@@ -13,18 +23,18 @@ interface ThankYouState {
 const NEXT_STEPS = [
   {
     icon: Clock,
-    title: 'Within 24 Hours',
-    desc: 'A dedicated sales engineer will call you to understand your requirements.',
+    title: "Within 24 Hours",
+    desc: "A dedicated sales engineer will call you to understand your requirements.",
   },
   {
     icon: Mail,
-    title: 'Custom Quote',
-    desc: 'You will receive a detailed, itemised quote tailored to your application.',
+    title: "Custom Quote",
+    desc: "You will receive a detailed, itemised quote tailored to your application.",
   },
   {
     icon: Shield,
-    title: 'Demo & Consultation',
-    desc: 'We will schedule a live machine demo or technical consultation at your convenience.',
+    title: "Demo & Consultation",
+    desc: "We will schedule a live machine demo or technical consultation at your convenience.",
   },
 ];
 
@@ -32,7 +42,7 @@ export default function ThankYou() {
   const navigate = useNavigate();
   const location = useLocation();
   const state = (location.state as ThankYouState) || {};
-  const firstName = state.name ? state.name.split(' ')[0] : null;
+  const firstName = state.name ? state.name.split(" ")[0] : null;
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -42,38 +52,53 @@ export default function ThankYou() {
       <Navbar />
 
       <div className="relative z-10 min-h-screen flex flex-col">
-
         {/* ── Main content ──────────────────────────────────────── */}
         <main className="flex-1 flex items-center justify-center px-6 sm:px-10 py-16">
           <div className="w-full max-w-4xl">
-
             {/* Top section — check + heading */}
             <div className="flex flex-col lg:flex-row lg:items-start lg:gap-16 mb-16">
-
               {/* Left — animated check */}
               <motion.div
                 className="flex-shrink-0 flex justify-center lg:justify-start mb-10 lg:mb-0"
                 initial={{ scale: 0, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ type: 'spring', stiffness: 180, damping: 16, delay: 0.1 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 180,
+                  damping: 16,
+                  delay: 0.1,
+                }}
               >
                 <div className="relative">
                   <motion.div
                     className="absolute inset-0 border border-[#f31524]/20"
-                    style={{ margin: '-16px' }}
+                    style={{ margin: "-16px" }}
                     initial={{ scale: 0.8, opacity: 0 }}
                     animate={{ scale: 1.3, opacity: 0 }}
-                    transition={{ duration: 2, repeat: Infinity, ease: 'easeOut', delay: 0.5 }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeOut",
+                      delay: 0.5,
+                    }}
                   />
                   <motion.div
                     className="absolute inset-0 border border-[#f31524]/30"
-                    style={{ margin: '-8px' }}
+                    style={{ margin: "-8px" }}
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1.2, opacity: 0 }}
-                    transition={{ duration: 2, repeat: Infinity, ease: 'easeOut', delay: 0.8 }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeOut",
+                      delay: 0.8,
+                    }}
                   />
                   <div className="w-28 h-28 bg-[#f31524] flex items-center justify-center shadow-lg shadow-[#f31524]/20">
-                    <CheckCircle className="w-14 h-14 text-white" strokeWidth={1.5} />
+                    <CheckCircle
+                      className="w-14 h-14 text-white"
+                      strokeWidth={1.5}
+                    />
                   </div>
                 </div>
               </motion.div>
@@ -111,19 +136,27 @@ export default function ThankYou() {
                 >
                   {state.productName || state.categoryName ? (
                     <>
-                      Your enquiry for the{' '}
+                      Your enquiry for the{" "}
                       <span className="text-gray-900 font-medium">
-                        {state.productName ? state.productName : state.categoryName}
+                        {state.productName
+                          ? state.productName
+                          : state.categoryName}
                       </span>
                       {state.productName && state.categoryName && (
-                        <> under <span className="text-gray-900 font-medium">{state.categoryName}</span></>
-                      )}{' '}
+                        <>
+                          {" "}
+                          under{" "}
+                          <span className="text-gray-900 font-medium">
+                            {state.categoryName}
+                          </span>
+                        </>
+                      )}{" "}
                       has been received successfully.
                     </>
                   ) : (
                     <>Your enquiry has been received successfully.</>
-                  )}
-                  {' '}Our team will get back to you within{' '}
+                  )}{" "}
+                  Our team will get back to you within{" "}
                   <span className="text-gray-900 font-medium">24 hours</span>.
                 </motion.p>
 
@@ -149,7 +182,6 @@ export default function ThankYou() {
                     )}
                   </motion.div>
                 )}
-
               </div>
             </div>
 
@@ -161,12 +193,14 @@ export default function ThankYou() {
               transition={{ delay: 0.75 }}
             >
               <div className="flex-1 h-px bg-gray-100" />
-              <span className="text-xs text-gray-400 uppercase tracking-[0.2em] flex-shrink-0">What happens next</span>
+              <span className="text-xs text-gray-400 uppercase tracking-[0.2em] flex-shrink-0">
+                What happens next
+              </span>
               <div className="flex-1 h-px bg-gray-100" />
             </motion.div>
 
             {/* ── Next steps ───────────────────────────────────────── */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 md:mb-[-140px]">
               {NEXT_STEPS.map(({ icon: Icon, title, desc }, i) => (
                 <motion.div
                   key={title}
@@ -181,12 +215,23 @@ export default function ThankYou() {
                   <div className="w-10 h-10 bg-[#f31524]/8 flex items-center justify-center mb-4 group-hover:bg-[#f31524] transition-colors">
                     <Icon className="w-5 h-5 text-[#f31524] group-hover:text-white transition-colors" />
                   </div>
-                  <h3 className="text-sm font-medium text-gray-900 mb-2 uppercase tracking-wide">{title}</h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">{desc}</p>
+                  <h3 className="text-sm font-medium text-gray-900 mb-2 uppercase tracking-wide">
+                    {title}
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed">
+                    {desc}
+                  </p>
                 </motion.div>
               ))}
             </div>
-
+          </div>
+        </main>
+      </div>
+      <ProductsGoogle/>
+      <div className="relative z-10  flex flex-col">
+        {/* ── Main content ──────────────────────────────────────── */}
+        <main className="flex-1 flex items-center justify-center px-6 sm:px-10 py-16 ">
+          <div className="w-full max-w-4xl">
             {/* ── Bottom actions ───────────────────────────────────── */}
             <motion.div
               className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-gray-100"
@@ -195,7 +240,7 @@ export default function ThankYou() {
               transition={{ delay: 1.1 }}
             >
               <button
-                onClick={() => navigate('/google-ads')}
+                onClick={() => navigate("/google-ads")}
                 className="inline-flex items-center gap-2 bg-white hover:bg-white text-sm text-gray-400 hover:text-[#f31524] transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -210,10 +255,8 @@ export default function ThankYou() {
                 Call us now: 9004005151
               </a>
             </motion.div>
-
           </div>
         </main>
-
       </div>
     </div>
   );

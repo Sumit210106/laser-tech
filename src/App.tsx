@@ -37,7 +37,7 @@ function AppContent() {
   const location = useLocation();
   
   // Routes where navbar and footer should be hidden
-  const noNavbarFooterRoutes = ["/google-ads","/google-ads/thank-you"];  
+  const noNavbarFooterRoutes = ["/google-ads","/google-ads/thank-you" , "/google-ads/","/google-ads/thank-you/"];  
   const shouldShowNavbar = !noNavbarFooterRoutes.includes(location.pathname);
   const shouldShowFooter = !noNavbarFooterRoutes.includes(location.pathname);
 

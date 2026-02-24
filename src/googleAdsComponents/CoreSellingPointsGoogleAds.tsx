@@ -18,36 +18,42 @@ const POINTS = [
     num: "01",
     icon: Layers,
     front: "Wide Material Compatibility",
+    title : "Versatility Across Materials & Thickness" ,
     back: "Capable of cutting Mild Steel, Stainless Steel, Aluminum, Brass, Copper and other industrial metals with consistent precision across varied thickness ranges.",
   },
   {
     num: "02",
     icon: SlidersHorizontal,
     front: "Multiple Bed Sizes & Power Options",
+    title : "Flexible Machine Capacity Range" ,
     back: "Available in various bed sizes and power configurations suitable for small workshops to large-scale industrial production.",
   },
   {
     num: "03",
     icon: Target,
     front: "First-Time-Right Cutting",
+    title : "High Precision & Minimal Rework" ,
     back: "Engineered for high repeatability and superior edge quality, reducing secondary processing and minimizing material wastage.",
   },
   {
     num: "04",
     icon: Cpu,
     front: "Smart & Automated Operations",
+    title : "Automation-Driven Efficiency" ,
     back: "Features such as auto-focus cutting heads, exchange tables, nesting software integration, and automation-ready configurations to boost productivity.",
   },
   {
     num: "05",
     icon: Shield,
     front: "Built for Heavy-Duty Performance",
+    title : "Robust Industrial Build Quality" ,
     back: "Rigid machine structure designed for vibration control, long-term durability, and stable high-speed cutting operations.",
   },
   {
     num: "06",
     icon: Zap,
     front: "Optimized Operating Costs",
+    title : "Energy Efficient & Cost Effective" ,
     back: "Fiber laser technology ensures lower power consumption, reduced maintenance needs, and improved ROI over time.",
   },
 ] as const;
@@ -175,8 +181,11 @@ export default function CoreValueCarousel() {
                             strokeWidth={1.4}
                           />
                           <h3 className="text-gray-900 font-normal text-2xl leading-snug">
-                            {p.front}
+                            {p.title}
                           </h3>
+                          <h4 className="text-red-500 font-normal text-xl leading-snug">
+                            {p.front}
+                          </h4>
                           <p className="text-gray-500 leading-relaxed text-[15px]">
                             {p.back}
                           </p>
@@ -252,7 +261,7 @@ export default function CoreValueCarousel() {
                                 fontSize: "clamp(1.2rem, 1.6vw, 1.5rem)",
                               }}
                             >
-                              {p.front}
+                              {p.title}
                             </h3>
                           </div>
 
@@ -261,6 +270,21 @@ export default function CoreValueCarousel() {
                             style={{
                               gridColumn: col,
                               gridRow: 3,
+                              display: "flex",
+                              alignItems: "flex-start",
+                            }}
+                          >
+                            <p
+                              className="text-red-500 font-medium text-lg leading-relaxed pb-4 " 
+                            >
+                              {p.front}
+                            </p>
+                          </div>
+                          {/* Body — row 4 */}
+                          <div
+                            style={{
+                              gridColumn: col,
+                              gridRow: 4,
                               display: "flex",
                               alignItems: "flex-start",
                             }}
