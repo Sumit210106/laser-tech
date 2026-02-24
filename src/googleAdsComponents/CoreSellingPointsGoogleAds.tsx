@@ -204,7 +204,7 @@ export default function CoreValueCarousel() {
                           </div>
 
                           <div style={{ gridColumn: col, gridRow: 2, paddingBottom: "1.25rem", display: "flex", alignItems: "flex-start" }}>
-                            <h3 className="text-gray-900 font-normal leading-snug" style={{ fontSize: "clamp(1.2rem, 1.6vw, 1.5rem)" }}>
+                            <h3 className="text-gray-900 font-medium text-3xl leading-snug">
                               {p.title}
                             </h3>
                           </div>
