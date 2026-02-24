@@ -37,7 +37,7 @@ function AppContent() {
   const location = useLocation();
   
   // Routes where navbar and footer should be hidden
-  const noNavbarFooterRoutes = ["/google-ads","","/google-ads/thank-you"];  
+  const noNavbarFooterRoutes = ["/google-ads","/google-ads/thank-you"];  
   const shouldShowNavbar = !noNavbarFooterRoutes.includes(location.pathname);
   const shouldShowFooter = !noNavbarFooterRoutes.includes(location.pathname);
 
@@ -71,7 +71,6 @@ function AppContent() {
           <Route path="/customer-stories/:slug" element={<CustomerStoriesTemplate />} />
           <Route path="/google-ads-new" element={<GoogleAds />} />
           <Route path="/google-ads" element={<GoogleAdsOld />} />
-
           <Route path="/google-ads/thank-you" element={<ThankYou />} />
         </Routes>
       </Suspense>

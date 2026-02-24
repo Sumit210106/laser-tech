@@ -13,7 +13,7 @@ interface ThankYouState {
 const NEXT_STEPS = [
   {
     icon: Clock,
-    title: 'Within 2 Hours',
+    title: 'Within 24 Hours',
     desc: 'A dedicated sales engineer will call you to understand your requirements.',
   },
   {
@@ -150,22 +150,6 @@ export default function ThankYou() {
                   </motion.div>
                 )}
 
-                {/* Toll free */}
-                <motion.a
-                  href="tel:9004005151"
-                  className="inline-flex items-center gap-3 border border-gray-200 hover:border-[#f31524]/40 px-5 py-3.5 transition-colors group"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.65 }}
-                >
-                  <div className="w-8 h-8 bg-[#f31524]/10 flex items-center justify-center group-hover:bg-[#f31524] transition-colors">
-                    <Phone className="w-4 h-4 text-[#f31524] group-hover:text-white transition-colors" />
-                  </div>
-                  <div className="text-left">
-                    <p className="text-xs text-gray-400 uppercase tracking-widest leading-none mb-0.5">Toll Free</p>
-                    <p className="text-gray-900 text-base group-hover:text-[#f31524] transition-colors">9004005151</p>
-                  </div>
-                </motion.a>
               </div>
             </div>
 
@@ -198,7 +182,7 @@ export default function ThankYou() {
                     <Icon className="w-5 h-5 text-[#f31524] group-hover:text-white transition-colors" />
                   </div>
                   <h3 className="text-sm font-medium text-gray-900 mb-2 uppercase tracking-wide">{title}</h3>
-                  <p className="text-gray-400 text-xs leading-relaxed">{desc}</p>
+                  <p className="text-gray-400 text-sm leading-relaxed">{desc}</p>
                 </motion.div>
               ))}
             </div>
