@@ -197,7 +197,7 @@ export default function CoreValueCarousel() {
                   /*
                    * ── Desktop: THE ALIGNMENT GRID ──
                    *
-                   * We use a single CSS grid with:
+                   * We use a single CSS with:
                    *   - 3 columns (one per card)
                    *   - 3 explicit rows: [icon] [title] [body]
                    *
