@@ -55,102 +55,103 @@ export default function FAQDecisionSupport() {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <section className="bg-white pt-12 md:pt-20 overflow-x-hidden">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section className="bg-white pt-12 md:pt-16 overflow-x-hidden hover:bg-white">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 hover:bg-white">
 
-        {/* Sticky Header */}
-        <motion.div
-          className="relative text-center mb-16 lg:mb-20 bg-white sticky top-0 z-20 py-4"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          {/* Blur Background */}
-          <div className="absolute inset-0 opacity-5 pointer-events-none">
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#f31524] filter blur-3xl"></div>
-            <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-gray-900 filter blur-3xl"></div>
-            <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-[#f31524]/60 filter blur-3xl"></div>
-          </div>
-
-          <button
-            onClick={() => setIsExpanded(!isExpanded)}
-            className="relative z-10 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 bg-transparent hover:bg-transparent transition-opacity duration-300 w-full"
+        {/* Header — sticky, zero extra space when collapsed */}
+        <div className="sticky top-0 z-20 bg-white  hover:bg-white pb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
           >
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-primary font-medium text-gray-900 leading-tight">
-              Frequently
-              <span className="text-[#f31524]"> Asked Questions</span>
-            </h2>
-            <motion.div
-              animate={{ rotate: isExpanded ? 180 : 0 }}
-              transition={{ duration: 0.3 }}
-              className="flex-shrink-0 pt-1 sm:pt-4"
+            <button
+              onClick={() => {
+                setIsExpanded(prev => {
+                  if (prev) setOpenIndex(null); // reset open item when collapsing
+                  return !prev;
+                });
+              }}
+              className="w-full flex flex-wrap items-center justify-center gap-2 sm:gap-4 py-5 sm:py-6 bg-transparent hover:bg-white"
             >
-              <ChevronDown className="w-7 h-7 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-[#f31524]" />
-            </motion.div>
-          </button>
-        </motion.div>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl hover:bg-white bg-white font-primary font-medium text-gray-900 leading-tight">
+                Frequently
+                <span className="text-[#f31524]"> Asked Questions</span>
+              </h2>
+              <motion.div
+                animate={{ rotate: isExpanded ? 180 : 0 }}
+                transition={{ duration: 0.3 }}
+                className="flex-shrink-0"
+              >
+                <ChevronDown className="w-7 h-7 sm:w-8 sm:h-8 lg:w-10 lg:h-10 text-[#f31524]" />
+              </motion.div>
+            </button>
+          </motion.div>
+        </div>
 
-        {/* Accordion */}
-        <AnimatePresence>
+        {/* Accordion — only renders + takes space when expanded */}
+        <AnimatePresence initial={false}>
           {isExpanded && (
             <motion.div
+              key="faq-accordion"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.4, ease: "easeInOut" }}
-              className="overflow-hidden border border-neutral-200 bg-gray-100 mb-20"
+              className="overflow-hidden"
             >
-              {FAQ_DATA.map((item, index) => {
-                const isOpen = openIndex === index;
+              <div className="border border-neutral-200 bg-gray-100 mb-20 mt-6">
+                {FAQ_DATA.map((item, index) => {
+                  const isOpen = openIndex === index;
 
-                return (
-                  <div
-                    key={index}
-                    className="border-b border-neutral-200 last:border-b-0"
-                  >
-                    <button
-                      onClick={() => setOpenIndex(isOpen ? null : index)}
-                      className="w-full flex items-center justify-between px-6 sm:px-10 py-6 sm:py-8 text-left bg-gray-50 hover:bg-neutral-50 transition-colors duration-300"
+                  return (
+                    <div
+                      key={index}
+                      className="border-b border-neutral-200 last:border-b-0"
                     >
-                      <span className="text-base sm:text-lg md:text-xl font-medium text-[#0f172a] leading-snug pr-4">
-                        {item.q}
-                      </span>
+                      <button
+                        onClick={() => setOpenIndex(isOpen ? null : index)}
+                        className="w-full flex items-center justify-between px-6 sm:px-10 py-6 sm:py-8 text-left bg-gray-50 hover:bg-neutral-50 transition-colors duration-300"
+                      >
+                        <span className="text-base sm:text-lg md:text-xl font-medium text-[#0f172a] leading-snug pr-4">
+                          {item.q}
+                        </span>
+                        <ChevronDown
+                          className={`w-5 h-5 flex-shrink-0 transition-transform duration-300 ${
+                            isOpen ? "rotate-180 text-[#f31524]" : "text-neutral-400"
+                          }`}
+                        />
+                      </button>
 
-                      <ChevronDown
-                        className={`w-5 h-5 flex-shrink-0 transition-transform duration-300 ${
-                          isOpen
-                            ? "rotate-180 text-[#f31524]"
-                            : "text-neutral-400"
-                        }`}
-                      />
-                    </button>
-
-                    <AnimatePresence>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={ease}
-                          className="overflow-hidden bg-white"
-                        >
-                          <div className="px-6 sm:px-10 pb-6 sm:pb-10">
-                            <div className="pl-4 sm:pl-6 mt-4 border-l-2 border-[#f31524]/20">
-                              <p className="text-neutral-600 leading-[1.9] text-sm sm:text-base font-medium">
-                                {item.a}
-                              </p>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            key={`answer-${index}`}
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={ease}
+                            className="overflow-hidden bg-white"
+                          >
+                            <div className="px-6 sm:px-10 pb-6 sm:pb-10">
+                              <div className="pl-4 sm:pl-6 mt-4 border-l-2 border-[#f31524]/20">
+                                <p className="text-neutral-600 leading-[1.9] text-sm sm:text-base font-medium">
+                                  {item.a}
+                                </p>
+                              </div>
                             </div>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
+
       </div>
     </section>
   );

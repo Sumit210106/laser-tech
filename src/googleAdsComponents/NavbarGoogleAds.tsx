@@ -6,9 +6,7 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           <div className="flex items-center gap-4">
-            <a href="/">
               <img src={Logo} alt="Logo" width="180" height="48" className="h-12 w-auto" />
-            </a>
           </div>
         </div>
       </div>
