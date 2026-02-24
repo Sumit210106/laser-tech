@@ -264,7 +264,7 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = () => {
   };
 
   return (
-    <section className="pt-20 pb-16 md:pt-28 md:pb-16 bg-white">
+    <section className="pt-20 pb-16 md:pt-20 md:pb-16 bg-white">
       <div className="container mx-auto px-6">
 
         {/* Section Header */}
@@ -318,10 +318,10 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = () => {
                         className={`w-full px-6 py-4 flex items-center gap-3 font-medium transition-all duration-200 border-b border-gray-100 last:border-b-0 ${
                           activeCategory === category.id
                             ? 'bg-[#f31524]/10 text-[#f31524]'
-                            : 'text-gray-700 hover:bg-gray-50'
+                            : 'text-gray-700 hover:bg-gray-50 hover:text-white'
                         }`}
                       >
-                        <span className={activeCategory === category.id ? 'text-[#f31524]' : 'text-gray-400'}>
+                        <span className={activeCategory === category.id ? 'text-[#f31524] hover:text-white ' : 'text-gray-400 hover:text-white'}>
                           {category.icon}
                         </span>
                         <span>{category.name}</span>
@@ -353,10 +353,10 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = () => {
                 className={`group relative px-8 py-4 font-medium transition-all duration-300 border-2 flex items-center justify-center gap-3 overflow-hidden ${
                   activeCategory === category.id
                     ? 'bg-[#f31524] text-white border-[#f31524] shadow-lg shadow-[#f31524]/20'
-                    : 'bg-white text-gray-700 border-gray-200 hover:border-[#f31524] hover:shadow-md'
+                    : 'bg-white text-gray-700 border-gray-200 hover:border-[#f31524] hover:text-white hover:shadow-md'
                 }`}
               >
-                <span className={`transition-colors ${activeCategory === category.id ? 'text-white' : 'text-[#f31524]'}`}>
+                <span className={`hover:text-white transition-colors ${activeCategory === category.id ? 'text-white hover:text-white' : 'text-[#f31524] hover:text-white'}`}>
                   {category.icon}
                 </span>
                 <span>{category.name}</span>

@@ -126,10 +126,7 @@ const GeneralQuoteForm: React.FC<GeneralQuoteFormProps> = ({ onClose }) => {
               <X className="w-5 h-5" />
             </button>
 
-            <p className="text-xs uppercase tracking-[0.22em] text-[#f31524] mb-2">Request a Quote</p>
-            <h2 className="text-3xl sm:text-4xl font-light text-gray-900 pr-10 leading-tight">
-              Get a Custom Quote
-            </h2>
+            
             <p className="text-sm text-gray-400 mt-2 leading-relaxed">
               Fill in your details and a dedicated engineer will reach out within 24 hours.
             </p>

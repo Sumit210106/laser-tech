@@ -109,7 +109,7 @@ const FormQuote: React.FC<FormQuoteProps> = ({
             </h2>
 
             {/* Show product + category if passed */}
-            {(productName || categoryName) && (
+            {/* {(productName || categoryName) && (
               <div className="flex flex-wrap gap-2 mt-3">
                 {categoryName && (
                   <span className="text-xs px-3 py-1 border border-gray-200 text-gray-500 uppercase tracking-wider">
@@ -122,7 +122,7 @@ const FormQuote: React.FC<FormQuoteProps> = ({
                   </span>
                 )}
               </div>
-            )}
+            )} */}
 
             <p className="text-sm text-gray-500 font-light leading-relaxed mt-3">
               Fill out the form below and our team will get back to you within 24 hours.

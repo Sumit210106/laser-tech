@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Layers,
   SlidersHorizontal,
@@ -8,6 +9,8 @@ import {
   Cpu,
   Shield,
   Zap,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 
 const POINTS = [
@@ -15,137 +18,309 @@ const POINTS = [
     num: "01",
     icon: Layers,
     front: "Wide Material Compatibility",
-    subtitle: "Versatility Across Materials & Thickness",
     back: "Capable of cutting Mild Steel, Stainless Steel, Aluminum, Brass, Copper and other industrial metals with consistent precision across varied thickness ranges.",
   },
   {
     num: "02",
     icon: SlidersHorizontal,
     front: "Multiple Bed Sizes & Power Options",
-    subtitle: "Flexible Machine Capacity Range",
     back: "Available in various bed sizes and power configurations suitable for small workshops to large-scale industrial production.",
   },
   {
     num: "03",
     icon: Target,
     front: "First-Time-Right Cutting",
-    subtitle: "High Precision & Minimal Rework",
     back: "Engineered for high repeatability and superior edge quality, reducing secondary processing and minimizing material wastage.",
   },
   {
     num: "04",
     icon: Cpu,
     front: "Smart & Automated Operations",
-    subtitle: "Automation-Driven Efficiency",
     back: "Features such as auto-focus cutting heads, exchange tables, nesting software integration, and automation-ready configurations to boost productivity.",
   },
   {
     num: "05",
     icon: Shield,
     front: "Built for Heavy-Duty Performance",
-    subtitle: "Robust Industrial Build Quality",
     back: "Rigid machine structure designed for vibration control, long-term durability, and stable high-speed cutting operations.",
   },
   {
     num: "06",
     icon: Zap,
     front: "Optimized Operating Costs",
-    subtitle: "Energy Efficient & Cost Effective",
     back: "Fiber laser technology ensures lower power consumption, reduced maintenance needs, and improved ROI over time.",
   },
 ] as const;
 
-const entrance = (delay: number) => ({
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-40px" },
-  transition: {
-    duration: 0.52,
-    delay,
-    ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
-  },
-});
+const DESKTOP_PER_PAGE = 3;
+const DESKTOP_PAGES = Math.ceil(POINTS.length / DESKTOP_PER_PAGE);
+const MOBILE_TOTAL = POINTS.length;
 
-export default function CoreSellingPoints() {
+function useIsMobile() {
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const check = () => setMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+  return mobile;
+}
+
+const slideVariants = {
+  enter: (d: number) => ({ x: d > 0 ? 40 : -40, opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  exit: (d: number) => ({ x: d > 0 ? -40 : 40, opacity: 0 }),
+};
+
+export default function CoreValueCarousel() {
+  const isMobile = useIsMobile();
+  const totalPages = isMobile ? MOBILE_TOTAL : DESKTOP_PAGES;
+
+  const [page, setPage] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const paused = useRef(false);
+  const autoRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const paginate = useCallback(
+    (dir: number) => {
+      setDirection(dir);
+      setPage((p) => (p + dir + totalPages) % totalPages);
+    },
+    [totalPages],
+  );
+
+  const goTo = useCallback(
+    (idx: number) => {
+      setDirection(idx > page ? 1 : -1);
+      setPage(idx);
+    },
+    [page],
+  );
+
+  useEffect(() => {
+    autoRef.current = setInterval(() => {
+      if (!paused.current) paginate(1);
+    }, 5000);
+    return () => {
+      if (autoRef.current) clearInterval(autoRef.current);
+    };
+  }, [paginate]);
+
+  useEffect(() => {
+    setPage((p) => Math.min(p, totalPages - 1));
+  }, [isMobile, totalPages]);
+
+  const visiblePoints = isMobile
+    ? [POINTS[page]]
+    : POINTS.slice(
+        page * DESKTOP_PER_PAGE,
+        page * DESKTOP_PER_PAGE + DESKTOP_PER_PAGE,
+      );
+
   return (
-    <section
-      className="relative bg-white pt-24 overflow-hidden"
-      aria-labelledby="csp-heading"
-    >
-      {/* Subtle background blobs */}
-      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#f31524] opacity-[0.04] blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gray-900 opacity-[0.04] blur-3xl" />
+    <section className="relative pt-28 overflow-hidden">
+      <div className="absolute inset-0 opacity-5 bg-white">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#f31524] filter blur-3xl"></div>
+        <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-gray-900 filter blur-3xl"></div>
+        <div className="absolute bottom-1/4 left-1/3 w-96 h-96 bg-[#f31524]/60 filter blur-3xl"></div>
       </div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
+      <div className="relative max-w-6xl mx-auto px-6 lg:px-8">
+        {/* Heading */}
         <motion.div
-          className="text-center mb-14"
-          initial={{ opacity: 0, y: 30 }}
+          className="text-center mb-20 sm:mb-28"
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.55 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-4xl md:text-5xl font-medium mb-6 text-gray-900 leading-tight">
-            What Sets Us
+          <h2 className="text-4xl md:text-5xl font-primary font-medium mb-8 text-gray-900 leading-tight">
+            What Sets Us 
             <span className="text-[#f31524]"> Apart</span>
           </h2>
-          <p className="text-base sm:text-lg text-gray-500 max-w-2xl mx-auto font-medium leading-relaxed">
-            High-performance laser machines that combine innovation, durability,
-            and cutting-edge engineering.
+          <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto font-light leading-relaxed bg-transparent">
+            High-performance laser machines that combine innovation, durability, and cutting-edge engineering.
           </p>
         </motion.div>
 
-        {/* 3-column Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-black/10 border border-black/10">
-          {POINTS.map((p, i) => {
-            const Icon = p.icon;
-            const anim = entrance(i * 0.07);
-            return (
+        {/* Carousel */}
+        <div
+          onMouseEnter={() => {
+            paused.current = true;
+          }}
+          onMouseLeave={() => {
+            paused.current = false;
+          }}
+        >
+          <div className="overflow-hidden">
+            <AnimatePresence custom={direction} mode="wait">
               <motion.div
-                key={p.num}
-                initial={anim.initial}
-                whileInView={anim.whileInView}
-                viewport={anim.viewport}
-                transition={anim.transition}
-                className="group relative bg-white overflow-hidden cursor-default"
+                key={`${isMobile ? "m" : "d"}-${page}`}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
               >
-                {/* Red top border on hover */}
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#f31524] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-
-                <div className="p-8 sm:p-10 flex flex-col gap-5 min-h-[220px]">
-                  {/* Number */}
-                  <span className="text-xs tracking-[0.22em] text-black/20">
-                    {p.num}
-                  </span>
-
-                  {/* Icon */}
-                  <div className="w-10 h-10 flex items-center justify-center border border-black/10 group-hover:border-[#f31524] group-hover:bg-[#f31524] transition-all duration-300">
-                    <Icon className="w-5 h-5 text-black/50 group-hover:text-white transition-colors duration-300" />
+                {isMobile ? (
+                  /* ── Mobile: simple single card ── */
+                  <div className="flex flex-col gap-6">
+                    {visiblePoints.map((p) => {
+                      const Icon = p.icon;
+                      return (
+                        <div key={p.num} className="flex flex-col gap-5">
+                          <Icon
+                            className="text-[#f31524] w-10 h-10"
+                            strokeWidth={1.4}
+                          />
+                          <h3 className="text-gray-900 font-normal text-2xl leading-snug">
+                            {p.front}
+                          </h3>
+                          <p className="text-gray-500 leading-relaxed text-[15px]">
+                            {p.back}
+                          </p>
+                        </div>
+                      );
+                    })}
                   </div>
+                ) : (
+                  /*
+                   * ── Desktop: THE ALIGNMENT GRID ──
+                   *
+                   * We use a single CSS grid with:
+                   *   - 3 columns (one per card)
+                   *   - 3 explicit rows: [icon] [title] [body]
+                   *
+                   * Every card's icon goes into row 1, title into row 2, body into row 3.
+                   * Because they all share the SAME grid rows, CSS grid makes each row
+                   * exactly as tall as the tallest item in that row — so all icons,
+                   * all titles, and all body texts are perfectly level with each other.
+                   */
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "repeat(3, 1fr)",
+                      gridTemplateRows: "auto auto auto",
+                      columnGap: "5rem",
+                    }}
+                  >
+                    {visiblePoints.map((p, colIdx) => {
+                      const Icon = p.icon;
+                      const col = colIdx + 1;
+                      return (
+                        <div
+                          key={p.num}
+                          style={{
+                            // Place this card in its column, spanning all 3 rows
+                            gridColumn: col,
+                            gridRow: "1 / 4",
+                            // Use display:contents so children participate directly in the grid
+                            display: "contents",
+                          }}
+                        >
+                          {/* Icon — row 1 */}
+                          <div
+                            style={{
+                              gridColumn: col,
+                              gridRow: 1,
+                              paddingBottom: "2.5rem",
+                              display: "flex",
+                              alignItems: "flex-start",
+                            }}
+                          >
+                            <Icon
+                              className="text-[#f31524]"
+                              style={{ width: 42, height: 42 }}
+                              strokeWidth={1.4}
+                            />
+                          </div>
 
-                  {/* Front Title */}
-                  <div>
-                    <p className="text-[11px] tracking-[0.18em] uppercase text-[#f31524] mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      {p.subtitle}
-                    </p>
-                    <h3 className="text-lg text-gray-900 leading-snug">
-                      {p.front}
-                    </h3>
+                          {/* Title — row 2 */}
+                          <div
+                            style={{
+                              gridColumn: col,
+                              gridRow: 2,
+                              paddingBottom: "1.25rem",
+                              display: "flex",
+                              alignItems: "flex-start",
+                            }}
+                          >
+                            <h3
+                              className="text-gray-900 font-normal leading-snug"
+                              style={{
+                                fontSize: "clamp(1.2rem, 1.6vw, 1.5rem)",
+                              }}
+                            >
+                              {p.front}
+                            </h3>
+                          </div>
+
+                          {/* Body — row 3 */}
+                          <div
+                            style={{
+                              gridColumn: col,
+                              gridRow: 3,
+                              display: "flex",
+                              alignItems: "flex-start",
+                            }}
+                          >
+                            <p
+                              className="text-gray-500 leading-relaxed"
+                              style={{ fontSize: "clamp(0.875rem, 1vw, 1rem)" }}
+                            >
+                              {p.back}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
-
-                  {/* Back text — slides in on hover */}
-                  <p className="text-sm text-gray-500 leading-relaxed font-medium max-h-0 overflow-hidden opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-500 ease-in-out">
-                    {p.back}
-                  </p>
-                </div>
-
-                {/* Bottom red line */}
-                <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-[#f31524] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-right" />
+                )}
               </motion.div>
-            );
-          })}
+            </AnimatePresence>
+          </div>
+
+          {/* Navigation */}
+          <div className="flex items-center justify-between mt-16 pt-7 ">
+            <div className="flex items-center gap-2">
+              {Array.from({ length: totalPages }).map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => goTo(i)}
+                  aria-label={`Slide ${i + 1}`}
+                  className="rounded-full transition-all duration-300"
+                  style={{
+                    width: i === page ? 24 : 7,
+                    height: 7,
+                    backgroundColor: i === page ? "#f31524" : "#d1d5db",
+                  }}
+                />
+              ))}
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => {
+                  paginate(-1);
+                  paused.current = true;
+                }}
+                aria-label="Previous"
+                className="group w-10 h-10 border border-gray-300 hover:border-[#f31524] bg-white hover:bg-[#f31524] flex items-center justify-center transition-all duration-200"
+              >
+                <ChevronLeft className="w-4 h-4 text-gray-500 group-hover:text-white transition-colors duration-200" />
+              </button>
+              <button
+                onClick={() => {
+                  paginate(1);
+                  paused.current = true;
+                }}
+                aria-label="Next"
+                className="group w-10 h-10 border border-gray-300 hover:border-[#f31524] bg-white hover:bg-[#f31524] flex items-center justify-center transition-all duration-200"
+              >
+                <ChevronRight className="w-4 h-4 text-gray-500 group-hover:text-white transition-colors duration-200" />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
