@@ -270,8 +270,8 @@ const ProductsGoogle: React.FC<{ onRequestQuote?: () => void }> = () => {
         {/* Section Header */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-primary font-medium mb-8 text-gray-900 leading-tight">
-            More
-            <span className="text-[#f31524]"> Product </span>
+            Explore More
+            <span className="text-[#f31524]"> Products </span>
           </h2>
         </div>
 

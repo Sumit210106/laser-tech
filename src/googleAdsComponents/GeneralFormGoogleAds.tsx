@@ -77,7 +77,39 @@ const GeneralQuoteForm: React.FC<GeneralQuoteFormProps> = ({ onClose }) => {
     setIsSubmitting(true);
 
     // ── Simulated submit — swap for emailjs later ──────────────────────────
-    await new Promise(res => setTimeout(res, 1000));
+    try {
+  const res = await fetch("/api/send-mail", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      ...formData,
+      productName: formData.productInterest,
+      categoryName: "General Enquiry",
+    }),
+  });
+
+  if (!res.ok) throw new Error("Mail failed");
+
+  setSuccess(true);
+
+  setTimeout(() => {
+    onClose();
+    navigate("/google-ads/thank-you", {
+      state: {
+        name: formData.name,
+        productName:
+          formData.productInterest !== "Not Sure / Need Guidance"
+            ? formData.productInterest
+            : "",
+        categoryName: "General Enquiry",
+      },
+    });
+  }, 900);
+} catch (err) {
+  alert("Failed to send request");
+} finally {
+  setIsSubmitting(false);
+}
     // await emailjs.send(SERVICE_ID, TEMPLATE_ID, { ...formData }, PUBLIC_KEY);
     // ──────────────────────────────────────────────────────────────────────
 
