@@ -1,3 +1,17 @@
 User-agent: *
 Allow: /
-Sitemap: https://lasertechnologies.co.in/sitemap.xml
+
+# Block old WordPress URLs
+Disallow: /index.php/
+Disallow: /wp-content/
+Disallow: /wp-admin/
+Disallow: /wp-includes/
+Disallow: /wp-json/
+Disallow: /?s=
+Disallow: /*?*s=
+Disallow: /*{search_term_string}*
+
+# Block hash/anchor-only pages (not real pages)
+Disallow: /about/leadership#csr
+
+Sitemap: https://www.lasertechnologies.co.in/sitemap.xml

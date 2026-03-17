@@ -1,7 +1,16 @@
 import { useState, useEffect } from "react";
-import { Search, Calendar, Clock, User, Tag, ChevronRight, Loader2 } from "lucide-react";
+import {
+  Search,
+  Calendar,
+  Clock,
+  User,
+  Tag,
+  ChevronRight,
+  Loader2,
+} from "lucide-react";
 import { supabase } from "../lib/supabase";
-const logo = 'https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/page/dark_BACKGROUND.jpg' ;
+const logo =
+  "https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/page/dark_BACKGROUND.jpg";
 import Loading from "./Loading";
 
 const POSTS_PER_PAGE = 9;
@@ -58,14 +67,14 @@ const Posts = () => {
       if (error) throw error;
 
       setPosts(data || []);
-      
+
       // Extract unique tags
       const tagsSet = new Set();
-      data?.forEach(post => {
-        post.tags?.forEach(tag => tagsSet.add(tag));
+      data?.forEach((post) => {
+        post.tags?.forEach((tag) => tagsSet.add(tag));
       });
       setAllTags(Array.from(tagsSet));
-      
+
       setLoading(false);
     } catch (error) {
       console.error("Error fetching posts:", error);
@@ -78,18 +87,17 @@ const Posts = () => {
 
     // Search filter
     if (searchQuery) {
-      filtered = filtered.filter(post =>
-        post.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.summary?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.author?.toLowerCase().includes(searchQuery.toLowerCase())
+      filtered = filtered.filter(
+        (post) =>
+          post.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          post.summary?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          post.author?.toLowerCase().includes(searchQuery.toLowerCase()),
       );
     }
 
     // Tag filter
     if (selectedTag) {
-      filtered = filtered.filter(post =>
-        post.tags?.includes(selectedTag)
-      );
+      filtered = filtered.filter((post) => post.tags?.includes(selectedTag));
     }
 
     setFilteredPosts(filtered);
@@ -107,7 +115,7 @@ const Posts = () => {
     setLoadingMore(true);
     // Simulate network delay for smooth UX
     setTimeout(() => {
-      setCurrentPage(prev => prev + 1);
+      setCurrentPage((prev) => prev + 1);
       setLoadingMore(false);
     }, 500);
   };
@@ -117,21 +125,27 @@ const Posts = () => {
     return date.toLocaleDateString("en-US", {
       year: "numeric",
       month: "short",
-      day: "numeric"
+      day: "numeric",
     });
   };
 
-  const handlePostClick = (postId) => {
-    window.location.href = `/blog/${postId}`;
+  const handlePostClick = (postSlug) => {
+    window.location.href = `/blog/${postSlug}`;
   };
-
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-red-50">
       {/* <Header /> */}
-      
+
       {/* Hero Section */}
-      <section className="relative pt-24 sm:pt-28 mt-16 md:mt-20  md:pt-32 pb-12 sm:pb-14 md:pb-16 bg-black" style={{ backgroundImage: `url(${logo})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <section
+        className="relative pt-24 sm:pt-28 mt-16 md:mt-20  md:pt-32 pb-12 sm:pb-14 md:pb-16 bg-black"
+        style={{
+          backgroundImage: `url(${logo})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto py-10 text-center">
             {/* <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white/20 backdrop-blur-sm rounded-full mb-4 sm:mb-6">
@@ -141,7 +155,9 @@ const Posts = () => {
               </span>
             </div> */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium text-white mb-4 sm:mb-6 font-primary px-4">
-              {currentCategory === "All" ? "Explore All Content" : currentCategory}
+              {currentCategory === "All"
+                ? "Explore All Content"
+                : currentCategory}
             </h1>
             <p className="text-base pb-4 sm:text-lg md:text-xl text-white/80 max-w-2xl mx-auto font-secondary px-4 ">
               Discover insights, updates, and stories that matter
@@ -151,9 +167,11 @@ const Posts = () => {
         {/* <div className="absolute bottom-0 left-0 right-0 h-12 sm:h-16 bg-gradient-to-t from-gray-50 to-transparent"></div> */}
       </section>
 
-
       {/* Posts Grid */}
-      <section id="results-section" className="container mx-auto px-4 py-8 sm:py-12">
+      <section
+        id="results-section"
+        className="container mx-auto px-4 py-8 sm:py-12"
+      >
         <div className="max-w-6xl mx-auto">
           {/* Results Count */}
           <div className="mb-6 sm:mb-8 px-2">
@@ -175,14 +193,18 @@ const Posts = () => {
             //     </div>
             //   ))}
             // </div>
-            <Loading text='Posts'/>
+            <Loading text="Posts" />
           ) : filteredPosts.length === 0 ? (
             <div className="text-center py-16 sm:py-20">
               <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
                 <Search className="h-8 w-8 sm:h-10 sm:w-10 text-gray-400" />
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-whiteBgText mb-2 font-primary">No posts found</h3>
-              <p className="text-sm sm:text-base text-gray-600 font-secondary mb-4">Try adjusting your search or filter criteria</p>
+              <h3 className="text-xl sm:text-2xl font-bold text-whiteBgText mb-2 font-primary">
+                No posts found
+              </h3>
+              <p className="text-sm sm:text-base text-gray-600 font-secondary mb-4">
+                Try adjusting your search or filter criteria
+              </p>
               {(searchQuery || selectedTag) && (
                 <button
                   onClick={clearSearch}
@@ -198,7 +220,7 @@ const Posts = () => {
                 {displayedPosts.map((post) => (
                   <article
                     key={post.id}
-                    onClick={() => handlePostClick(post.id)}
+                    onClick={() => handlePostClick(post.slug)}
                     className="bg-white  overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer group transform hover:-translate-y-1 sm:hover:-translate-y-2"
                   >
                     {/* Image */}
@@ -254,11 +276,10 @@ const Posts = () => {
                       {/* Meta Info */}
                       <div className="flex items-center justify-between pt-3 sm:pt-4 border-t border-gray-100">
                         <div className="flex items-center gap-2 sm:gap-3 text-[10px] sm:text-xs text-gray-500 font-secondary">
-                            Read More
+                          Read More
                         </div>
                         <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 text-whiteBgButtonBg transform group-hover:translate-x-1 transition-transform" />
                       </div>
-
                     </div>
                   </article>
                 ))}
@@ -294,7 +315,11 @@ const Posts = () => {
                   <div className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-gray-100 shadow-sm">
                     <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                     <span className="text-xs sm:text-sm text-gray-600 font-secondary uppercase tracking-wider">
-                      You've reached the end • <span className="font-bold text-black">{filteredPosts.length}</span> posts shown
+                      You've reached the end •{" "}
+                      <span className="font-bold text-black">
+                        {filteredPosts.length}
+                      </span>{" "}
+                      posts shown
                     </span>
                   </div>
                 </div>

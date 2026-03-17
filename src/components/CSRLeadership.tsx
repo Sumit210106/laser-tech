@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
-import { Search, Calendar, Clock, User, Tag, ChevronRight, Loader2 } from "lucide-react";
+import { Search, ChevronRight } from "lucide-react";
 import { supabase } from "../lib/supabase";
-// const logo = 'https://dihcmuqusfdckdcadswg.supabase.co/storage/v1/object/public/images/page/dark_BACKGROUND.jpg';
 import Loading from "./Loading";
 
 const POSTS_PER_PAGE = 9;
@@ -18,7 +17,6 @@ const Posts = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
 
-  // 🔒 STATIC CATEGORY: always CSR
   const currentCategory = "CSR";
 
   useEffect(() => {
@@ -41,7 +39,6 @@ const Posts = () => {
         .select("*")
         .order("created_at", { ascending: false });
 
-      // 🔒 Always filter by CSR (since currentCategory is "CSR")
       if (currentCategory !== "All") {
         query = query.eq("category", currentCategory);
       }
@@ -51,14 +48,13 @@ const Posts = () => {
       if (error) throw error;
 
       setPosts(data || []);
-      
-      // Extract unique tags
+
       const tagsSet = new Set();
       data?.forEach(post => {
         post.tags?.forEach(tag => tagsSet.add(tag));
       });
       setAllTags(Array.from(tagsSet));
-      
+
       setLoading(false);
     } catch (error) {
       console.error("Error fetching posts:", error);
@@ -69,7 +65,6 @@ const Posts = () => {
   const filterPosts = () => {
     let filtered = [...posts];
 
-    // Search filter
     if (searchQuery) {
       filtered = filtered.filter(post =>
         post.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -78,15 +73,12 @@ const Posts = () => {
       );
     }
 
-    // Tag filter
     if (selectedTag) {
-      filtered = filtered.filter(post =>
-        post.tags?.includes(selectedTag)
-      );
+      filtered = filtered.filter(post => post.tags?.includes(selectedTag));
     }
 
     setFilteredPosts(filtered);
-    setCurrentPage(1); // Reset to first page when filters change
+    setCurrentPage(1);
   };
 
   const updateDisplayedPosts = () => {
@@ -98,24 +90,14 @@ const Posts = () => {
 
   const handleLoadMore = () => {
     setLoadingMore(true);
-    // Simulate network delay for smooth UX
     setTimeout(() => {
       setCurrentPage(prev => prev + 1);
       setLoadingMore(false);
     }, 500);
   };
 
-  const formatDate = (dateString) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric"
-    });
-  };
-
-  const handlePostClick = (postId) => {
-    window.location.href = `/blog/${postId}`;
+  const handlePostClick = (postSlug, postId) => {
+    window.location.href = `/blog/${postSlug || postId}`;
   };
 
   const clearSearch = () => {
@@ -125,33 +107,27 @@ const Posts = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-red-50">
-      {/* <Header /> */}
-      
       {/* Hero Section */}
-      <section className="relative pt-12 md:pt-20 mt-16 md:mt-20 text-black bg-white  pb-12 sm:pb-14 md:pb-16" style={{ backgroundSize: 'cover', backgroundPosition: 'center' }}>
+      <section className="relative pt-12 md:pt-20 mt-16 md:mt-20 text-black bg-white pb-12 sm:pb-14 md:pb-16" style={{ backgroundSize: 'cover', backgroundPosition: 'center' }}>
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto py-10 text-center">
-            <h1 className="text-4xl  md:text-5xl lg:text-7xl font-medium  mb-4 sm:mb-6 font-primary px-4">
+            <h1 className="text-4xl md:text-5xl lg:text-7xl font-medium mb-4 sm:mb-6 font-primary px-4">
               {currentCategory === "All" ? "Explore All Content" : currentCategory}
             </h1>
-            <p className="text-base pb-4 sm:text-lg md:text-xl max-w-2xl mx-auto font-secondary px-4 ">
+            <p className="text-base pb-4 sm:text-lg md:text-xl max-w-2xl mx-auto font-secondary px-4">
               Discover insights, updates, and stories that matter
             </p>
           </div>
         </div>
-        {/* <div className="absolute bottom-0 left-0 right-0 h-12 sm:h-16 bg-gradient-to-t from-gray-50 to-transparent"></div> */}
       </section>
-
 
       {/* Posts Grid */}
       <section id="results-section" className="container mx-auto px-4 py-8 sm:py-12">
         <div className="max-w-6xl mx-auto">
-          {/* Results Count */}
-          <div className="mb-6 sm:mb-8 px-2">
-          </div>
+          <div className="mb-6 sm:mb-8 px-2"></div>
 
           {loading ? (
-            <Loading text='Posts'/>
+            <Loading text='Posts' />
           ) : filteredPosts.length === 0 ? (
             <div className="text-center py-16 sm:py-20">
               <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
@@ -174,8 +150,8 @@ const Posts = () => {
                 {displayedPosts.map((post) => (
                   <article
                     key={post.id}
-                    onClick={() => handlePostClick(post.id)}
-                    className="bg-white  overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer group transform hover:-translate-y-1 sm:hover:-translate-y-2"
+                    onClick={() => handlePostClick(post.slug, post.id)}
+                    className="bg-white overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer group transform hover:-translate-y-1 sm:hover:-translate-y-2"
                   >
                     {/* Image */}
                     {post.image && (
@@ -193,7 +169,7 @@ const Posts = () => {
                     <div className="p-4 sm:p-6">
                       {/* Category Badge */}
                       <div className="mb-2 sm:mb-3">
-                        <span className="inline-block px-2.5 sm:px-3 py-0.5 sm:py-1 bg-whiteBgButtonBg/10 text-whiteBgButtonBg text-[10px] sm:text-xs font-bold  font-primary uppercase tracking-wider">
+                        <span className="inline-block px-2.5 sm:px-3 py-0.5 sm:py-1 bg-whiteBgButtonBg/10 text-whiteBgButtonBg text-[10px] sm:text-xs font-bold font-primary uppercase tracking-wider">
                           {post.category}
                         </span>
                       </div>
@@ -208,33 +184,13 @@ const Posts = () => {
                         {post.summary}
                       </p>
 
-                      {/* Tags */}
-                      {/* {post.tags && post.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-4">
-                          {post.tags.slice(0, 3).map((tag, index) => (
-                            <span
-                              key={index}
-                              className="px-1.5 sm:px-2 py-0.5 sm:py-1 bg-gray-100 text-gray-600 text-[10px] sm:text-xs rounded-md font-secondary"
-                            >
-                              #{tag}
-                            </span>
-                          ))}
-                          {post.tags.length > 3 && (
-                            <span className="px-1.5 sm:px-2 py-0.5 sm:py-1 text-gray-400 text-[10px] sm:text-xs font-secondary">
-                              +{post.tags.length - 3}
-                            </span>
-                          )}
-                        </div>
-                      )} */}
-
                       {/* Meta Info */}
                       <div className="flex items-center justify-between pt-3 sm:pt-4 border-t border-gray-100">
                         <div className="flex items-center gap-2 sm:gap-3 text-[10px] sm:text-xs text-gray-500 font-secondary">
-                            Read More
+                          Read More
                         </div>
                         <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5 text-whiteBgButtonBg transform group-hover:translate-x-1 transition-transform" />
                       </div>
-
                     </div>
                   </article>
                 ))}
@@ -249,7 +205,7 @@ const Posts = () => {
                     className="group relative px-8 sm:px-10 py-3 sm:py-4 bg-whiteBgButtonBg text-white rounded-xl sm:rounded-2xl hover:bg-whiteBgTextHover transition-all duration-300 font-primary font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transform hover:-translate-y-1 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
                   >
                     {loadingMore ? (
-                      <Loading text='Posts'/>
+                      <Loading text='Posts' />
                     ) : (
                       <span className="flex items-center gap-2">
                         <span>Load More Posts</span>

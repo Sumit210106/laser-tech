@@ -39,6 +39,8 @@ const OutOfWarranty = lazy(() => import("./pages/OutOfWarranty"));
 const TechnicalTraining = lazy(() => import("./pages/TechnicalTraining"));
 const CustomerStories = lazy(() => import("./pages/CustomerStories"));
 const CustomerStoriesTemplate = lazy(() => import("./pages/CustomerStoriesTemplate"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const SlugResolver = lazy(() => import("./components/SlugResolver"));
 
 function App() {
   return (
@@ -48,8 +50,8 @@ function App() {
       <Suspense fallback={<LoadingSpinner />}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/product/:id" element={<Producttemplate />} />
-          <Route path="/blog/:id" element={<Blogtemplate />} />
+          <Route path="/product/:slug" element={<Producttemplate />} />
+          <Route path="/blog/:slug" element={<Blogtemplate />} />
           <Route path="/laser-university" element={<KnowledgeBase />} />
           <Route path="/products/:segment/:subcategory" element={<ProductListingPage />} />
           <Route path="/awards" element={<AwardsPage />} />
@@ -70,6 +72,8 @@ function App() {
           <Route path="/services/technical-training" element={<TechnicalTraining />} />
           <Route path="/customer-stories" element={<CustomerStories />} />
           <Route path="/customer-stories/:slug" element={<CustomerStoriesTemplate />} />
+          <Route path="/:slug" element={<SlugResolver />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
       <Chatbot />

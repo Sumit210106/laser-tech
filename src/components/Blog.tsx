@@ -8,6 +8,7 @@ const PAGE_SIZE = 6;
 
 interface BlogPost {
   id: string;
+  slug: string | null;
   title: string | null;
   image: string | null;
   category: string | null;
@@ -31,14 +32,13 @@ const Blog = () => {
 
   const navigate = useNavigate();
 
-  // Fetch blogs by pagination using .range()
   const fetchBlogs = async () => {
     setLoading(true);
     const from = 0;
-    const to = loadedCount - 1; // range is inclusive
+    const to = loadedCount - 1;
     const { data, error } = await supabase
       .from("blog_posts")
-      .select(`id, title, image, category`)
+      .select(`id, slug, title, image, category`)
       .order("created_at", { ascending: false })
       .range(from, to);
 
@@ -52,12 +52,10 @@ const Blog = () => {
     }
   };
 
-  // Fetch when loadedCount changes (pagination)
   useEffect(() => {
     fetchBlogs();
   }, [loadedCount]);
 
-  // Update cards per frame on resize
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 1024) setCardsPerFrame(3);
@@ -69,7 +67,6 @@ const Blog = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Slide navigation handlers
   const prevSlide = () => {
     if (isLoadingMore) return;
     setCurrentIndex((prev) =>
@@ -80,14 +77,11 @@ const Blog = () => {
   const nextSlide = () => {
     if (isLoadingMore) return;
 
-    // Check if near end of loaded blogs to preload next page
     if (currentIndex >= blogs.length - cardsPerFrame - 1) {
       if (blogs.length >= loadedCount && !isLoadingMore) {
-        // Preload next batch
         setIsLoadingMore(true);
         setLoadedCount((prev) => prev + PAGE_SIZE);
       } else {
-        // No more blogs, loop slider to start
         setCurrentIndex(0);
         return;
       }
@@ -96,8 +90,8 @@ const Blog = () => {
     setCurrentIndex((prev) => (prev + 1) % blogs.length);
   };
 
-  const handleBlogClick = (blogId: string) => {
-    navigate(`/blog/${blogId}`);
+  const handleBlogClick = (blog: BlogPost) => {
+    navigate(`/blog/${blog.slug || blog.id}`);
   };
 
   if (loading) {
@@ -156,7 +150,7 @@ const Blog = () => {
                   <article className="bg-white border border-gray-200 shadow-sm hover:shadow-lg transition-all duration-300 h-full flex flex-col group overflow-hidden">
                     <div
                       className="relative overflow-hidden cursor-pointer"
-                      onClick={() => handleBlogClick(blog.id)}
+                      onClick={() => handleBlogClick(blog)}
                     >
                       <img
                         src={
@@ -172,19 +166,19 @@ const Blog = () => {
                     <div className="p-5 sm:p-6 flex-1 flex flex-col">
                       <h3
                         className="text-xl sm:text-2xl font-medium text-whiteBgText mb-1 transition-colors duration-200 cursor-pointer line-clamp-3"
-                        onClick={() => handleBlogClick(blog.id)}
-                        title={blog.title || "Untitled Blog"} // optional full title tooltip
+                        onClick={() => handleBlogClick(blog)}
+                        title={blog.title || "Untitled Blog"}
                       >
                         {blog.title || "Untitled Blog"}
                       </h3>
                       {blog.category && (
-                        <p className="text-md py-2  text-whiteBgButtonBg opacity-70 mb-4 font-semibold font-primary">
+                        <p className="text-md py-2 text-whiteBgButtonBg opacity-70 mb-4 font-semibold font-primary">
                           {blog.category}
                         </p>
                       )}
 
                       <button
-                        onClick={() => handleBlogClick(blog.id)}
+                        onClick={() => handleBlogClick(blog)}
                         className="mt-auto py-3 w-full text-[#060C2A] bg-opacity-20 bg-whiteBgButtonBg hover:bg-opacity-20 hover:bg-whiteBgButtonBg hover:text-[#060C2A] font-primary transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-whiteBgButtonBg focus:ring-offset-2 flex items-center justify-center gap-2"
                       >
                         Read More

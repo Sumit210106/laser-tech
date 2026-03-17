@@ -33,20 +33,20 @@ const getCategoryPath = (category: string) => {
 };
 
 const BlogTemplate: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
+  const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const [blog, setBlog] = useState<BlogPost | null>(null);
   const [loading, setLoading] = useState(true);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   useEffect(() => {
-    if (id) {
+    if (slug) {
       const fetchBlog = async () => {
         setLoading(true);
         const { data, error } = await supabase
           .from("blog_posts")
           .select("*")
-          .eq("id", id)
+          .eq("slug", slug)
           .single();
 
         if (error) {
@@ -111,7 +111,7 @@ const BlogTemplate: React.FC = () => {
       };
       fetchBlog();
     }
-  }, [id]);
+  }, [slug]);
 
   // Close dialog on Escape key press
   useEffect(() => {

@@ -484,7 +484,7 @@ function BrochureDownloadModal({
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 function Producttemplate(): JSX.Element {
-  const { id } = useParams();
+  const { slug } = useParams();
   const navigate = useNavigate();
 
   const [rawProduct, setRawProduct] = useState<any | null>(null);
@@ -507,14 +507,14 @@ function Producttemplate(): JSX.Element {
   const [showEnquiryForm, setShowEnquiryForm] = useState(false);
 
   useEffect(() => {
-    if (!id) return;
+    if (!slug) return;
     setLoading(true);
     const fetchData = async () => {
       try {
         const { data: prodData, error: prodError } = await supabase
           .from("products")
           .select("*")
-          .eq("id", id)
+          .eq("slug", slug)
           .single();
 
         if (prodError || !prodData) {
@@ -528,7 +528,7 @@ function Producttemplate(): JSX.Element {
 
         const { data: related } = await supabase
           .from("products")
-          .select("id, ProductName, Thumbnail_url, SubCategory, Segment")
+          .select("id, ProductName, Thumbnail_url, SubCategory, Segment,slug")
           .eq("Segment", prodData.Segment)
           .eq("SubCategory", prodData.SubCategory)
           .neq("id", prodData.id);
@@ -544,7 +544,7 @@ function Producttemplate(): JSX.Element {
     };
 
     fetchData();
-  }, [id]);
+  }, [slug]);
 
   const product = useMemo(() => {
     const p = rawProduct;
@@ -696,7 +696,7 @@ function Producttemplate(): JSX.Element {
     setModalIndex(0);
     if (topRef.current) topRef.current.scrollIntoView({ behavior: "auto", block: "start" });
     else if (typeof window !== "undefined") window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, [id]);
+  }, [slug]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -775,7 +775,7 @@ function Producttemplate(): JSX.Element {
               {relatedProducts.map((rp: any) => (
                 <button
                   key={rp.id}
-                  onClick={() => navigate(`/product/${rp.id}`)}
+                   onClick={() => navigate(`/product/${rp.slug}`)}
                   title={rp.ProductName}
                   className="group w-full text-left flex items-start gap-3 px-3 py-3 bg-white hover:bg-gray-50 transition-all duration-200 rounded-sm"
                 >
@@ -1086,7 +1086,7 @@ function Producttemplate(): JSX.Element {
             </div>
             <div ref={relatedScrollRef} className="flex gap-3 overflow-x-auto pb-2">
               {relatedProducts.filter((p: any) => p.id !== product.id).map((prod: any) => (
-                <button key={prod.id} onClick={() => navigate(`/product/${prod.id}`)} className="flex-shrink-0 w-48 border border-gray-200 p-4 text-left bg-white hover:shadow-md transition-all hover:-translate-y-1" style={{ borderRadius: "4px" }}>
+                <button key={prod.id} onClick={() => navigate(`/product/${prod.slug}`)} className="flex-shrink-0 w-48 border border-gray-200 p-4 text-left bg-white hover:shadow-md transition-all hover:-translate-y-1" style={{ borderRadius: "4px" }}>
                   <div className="text-sm font-semibold text-gray-900 leading-snug">{prod.ProductName}</div>
                 </button>
               ))}

@@ -15,6 +15,7 @@ interface Product {
   Thumbnail_url?: string[];
   ShortDescription?: string;
   Features?: string[];
+  slug: string;
 }
 
 interface EnquiryProduct {
@@ -433,9 +434,9 @@ const ProductListingPage: React.FC = () => {
     }
   }, [decodedSubcategory, allSubcategories]);
 
-  const handleViewProduct = (productId: string) => {
-    navigate(`/product/${productId}`);
-  };
+  const handleViewProduct = (productSlug: string) => {
+   navigate(`/product/${productSlug}`);
+ };
 
   const handleEnquire = (product?: Product) => {
     setEnquiryProduct({
@@ -637,7 +638,7 @@ const ProductListingPage: React.FC = () => {
                     )}
                     <div className="flex items-center gap-3 mt-auto">
                       <button
-                        onClick={() => handleViewProduct(product.id)}
+                        onClick={() => handleViewProduct(product.slug)}
                         className="flex-1 py-3 px-4 text-[#060C2A] bg-opacity-20 bg-whiteBgButtonBg hover:bg-opacity-20 hover:bg-whiteBgButtonBg hover:text-[#060C2A] font-secondary font-semibold flex items-center justify-center gap-2 shadow-md transition-transform duration-200 hover:scale-105"
                         onMouseEnter={(e) => {
                           e.currentTarget.style.transform = 'translateY(-2px)';

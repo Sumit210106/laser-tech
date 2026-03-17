@@ -156,7 +156,7 @@ function sortProductsByPriority(products: any[]) {
 ---------------------------------------------------------*/
 const fetchProducts = async () => {
   const { data, error } = await supabase.from("products").select(`
-    id, Segment, SubCategory, ProductName, ShortDescription, Thumbnail_url
+    id, Segment, SubCategory, ProductName, ShortDescription, Thumbnail_url , slug
   `);
 
   if (error) {
@@ -182,6 +182,7 @@ const getCategoryList = (products: any[]) => {
     grouped[seg].subs.add(sub);
     grouped[seg].products.push({
       id: p.id,
+      slug: p.slug,
       name: p.ProductName,
       subcategory: sub,
       description: p.ShortDescription || "",
@@ -800,7 +801,7 @@ export default function Product() {
 
                     <div className="flex w-full gap-3 mt-2 font-secondary">
                       <button
-                        onClick={() => navigate(`/product/${p.id}`)}
+                        onClick={() => navigate(`/product/${p.slug}`)}
                         className="flex-1 px-6 py-3.5 font-semibold border border-white/40 bg-red-600 hover:bg-red-800 text-darkBgTextHover flex items-center justify-center gap-2"
                       >
                         <span>View</span>
@@ -904,7 +905,7 @@ export default function Product() {
 
                 <div className="flex justify-center gap-4">
                   <button
-                    onClick={() => navigate(`/product/${p.id}`)}
+                    onClick={() => navigate(`/product/${p.slug}`)}
                     className="flex-1 max-w-[180px] px-5 py-3 bg-red-600 text-white font-medium hover:bg-red-800 transition-all border border-white/40 flex items-center justify-center gap-2"
                   >
                     <span>View</span>
